@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cliffordsplit"
+version = "0.1.0"
+description = "Closed-form split-operator propagators for Dirac-Weyl Hamiltonians with arbitrary pseudospin (Clifford, DKP, spin-s, SU(4))"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0"]
+keywords = ["split-operator", "Dirac materials", "Clifford algebra", "pseudospin", "wave packet", "alpha-T3", "dice lattice"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+examples = ["matplotlib>=3.7"]
+
+[tool.setuptools]
+packages = ["cliffordsplit"]

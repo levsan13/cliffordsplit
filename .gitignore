@@ -1,0 +1,34 @@
+# ambiente e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# PDFs de terceiros (bibliografia baixada) — NÃO versionar: direitos autorais
+/*.pdf
+/paper prioritarios/
+
+# logs de execução dos exemplos
+results/log_*.txt
+
+# temporários de compilação
+docs/_*
+paper/_*
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# auxiliares de LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls

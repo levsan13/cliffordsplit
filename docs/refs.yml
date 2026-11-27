@@ -1,0 +1,194 @@
+feit1982:
+  type: article
+  title: Solution of the Schrödinger equation by a spectral method
+  author: ["Feit, M. D.", "Fleck, J. A.", "Steiger, A."]
+  date: 1982
+  page-range: "412"
+  parent: {type: periodical, title: J. Comput. Phys., volume: 47}
+
+strang1968:
+  type: article
+  title: On the construction and comparison of difference schemes
+  author: ["Strang, G."]
+  date: 1968
+  page-range: "506"
+  parent: {type: periodical, title: SIAM J. Numer. Anal., volume: 5}
+
+chaves2010:
+  type: article
+  title: Wave-packet dynamics and valley filter in strained graphene
+  author: ["Chaves, A.", "Covaci, L.", "Rakhimov, Kh. Yu.", "Farias, G. A.", "Peeters, F. M."]
+  date: 2010
+  page-range: "205430"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 82}
+
+maksimova2008:
+  type: article
+  title: Wave packet dynamics in a monolayer graphene
+  author: ["Maksimova, G. M.", "Demikhovskii, V. Ya.", "Frolova, E. V."]
+  date: 2008
+  page-range: "235321"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 78}
+
+katsnelson2006:
+  type: article
+  title: Chiral tunnelling and the Klein paradox in graphene
+  author: ["Katsnelson, M. I.", "Novoselov, K. S.", "Geim, A. K."]
+  date: 2006
+  page-range: "620"
+  parent: {type: periodical, title: Nat. Phys., volume: 2}
+
+raoux2014:
+  type: article
+  title: From dia- to paramagnetic orbital susceptibility of massless fermions
+  author: ["Raoux, A.", "Morigi, M.", "Fuchs, J.-N.", "Piéchon, F.", "Montambaux, G."]
+  date: 2014
+  page-range: "026402"
+  parent: {type: periodical, title: Phys. Rev. Lett., volume: 112}
+
+malcolm2016:
+  type: article
+  title: Frequency-dependent polarizability, plasmons, and screening in the two-dimensional pseudospin-1 dice lattice
+  author: ["Malcolm, J. D.", "Nicol, E. J."]
+  date: 2016
+  page-range: "165433"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 93}
+
+mojarro2020:
+  type: article
+  title: Electron transitions for Dirac Hamiltonians with flat bands under electromagnetic radiation and its application to the α-T₃ graphene model
+  author: ["Mojarro, M. A.", "Ibarra-Sierra, V. G.", "Sandoval-Santana, J. C.", "Carrillo-Bastos, R.", "Naumis, G. G."]
+  date: 2020
+  parent: {type: periodical, title: "preprint arXiv:2001.11661"}
+
+urban2011:
+  type: article
+  title: Barrier transmission of Dirac-like pseudospin-one particles
+  author: ["Urban, D. F.", "Bercioux, D.", "Wimmer, M.", "Häusler, W."]
+  date: 2011
+  page-range: "115136"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 84}
+
+dora2011:
+  type: article
+  title: Lattice generalization of the Dirac equation to general spin and the role of the flat band
+  author: ["Dóra, B.", "Kailasvuori, J.", "Moessner, R."]
+  date: 2011
+  page-range: "195422"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 84}
+
+lan2011:
+  type: article
+  title: Dirac-Weyl fermions with arbitrary spin in two-dimensional optical superlattices
+  author: ["Lan, Z.", "Goldman, N.", "Bermudez, A.", "Lu, W.", "Öhberg, P."]
+  date: 2011
+  page-range: "165115"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 84}
+
+curtright2014:
+  type: article
+  title: A compact formula for rotations as spin matrix polynomials
+  author: ["Curtright, T. L.", "Fairlie, D. B.", "Zachos, C. K."]
+  date: 2014
+  page-range: "084"
+  parent: {type: periodical, title: SIGMA, volume: 10}
+
+murakami2004:
+  type: article
+  title: SU(2) non-Abelian holonomy and dissipationless spin current in semiconductors
+  author: ["Murakami, S.", "Nagaosa, N.", "Zhang, S.-C."]
+  date: 2004
+  page-range: "235206"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 69}
+
+bradlyn2016:
+  type: article
+  title: "Beyond Dirac and Weyl fermions: unconventional quasiparticles in conventional crystals"
+  author: ["Bradlyn, B.", "Cano, J.", "Wang, Z.", "Vergniory, M. G.", "Felser, C.", "Cava, R. J.", "Bernevig, B. A."]
+  date: 2016
+  page-range: "aaf5037"
+  parent: {type: periodical, title: Science, volume: 353}
+
+bhz2006:
+  type: article
+  title: Quantum spin Hall effect and topological phase transition in HgTe quantum wells
+  author: ["Bernevig, B. A.", "Hughes, T. L.", "Zhang, S.-C."]
+  date: 2006
+  page-range: "1757"
+  parent: {type: periodical, title: Science, volume: 314}
+
+mccann2013:
+  type: article
+  title: The electronic properties of bilayer graphene
+  author: ["McCann, E.", "Koshino, M."]
+  date: 2013
+  page-range: "056503"
+  parent: {type: periodical, title: Rep. Prog. Phys., volume: 76}
+
+duffin1938:
+  type: article
+  title: On the characteristic matrices of covariant systems
+  author: ["Duffin, R. J."]
+  date: 1938
+  page-range: "1114"
+  parent: {type: periodical, title: Phys. Rev., volume: 54}
+
+kemmer1939:
+  type: article
+  title: The particle aspect of meson theory
+  author: ["Kemmer, N."]
+  date: 1939
+  page-range: "91"
+  parent: {type: periodical, title: Proc. R. Soc. Lond. A, volume: 173}
+
+wang2019:
+  type: article
+  title: A note on generic Clifford algebras of binary cubic forms
+  author: ["Wang, L.", "Wang, X."]
+  date: 2019
+  parent: {type: periodical, title: "preprint arXiv:1908.01430"}
+
+vaz2016:
+  type: article
+  title: The Clifford algebra of physical space and Dirac theory
+  author: ["Vaz Jr., J."]
+  date: 2016
+  page-range: "055407"
+  parent: {type: periodical, title: Eur. J. Phys., volume: 37}
+
+dargys2013:
+  type: article
+  title: Quantum flatland and monolayer graphene from a viewpoint of geometric algebra
+  author: ["Dargys, A."]
+  date: 2013
+  page-range: "732"
+  parent: {type: periodical, title: Acta Phys. Pol. A, volume: 124}
+
+vrbik1994:
+  type: article
+  title: Dirac equation and Clifford algebra
+  author: ["Vrbik, J."]
+  date: 1994
+  page-range: "2309"
+  parent: {type: periodical, title: J. Math. Phys., volume: 35}
+
+toppan2002:
+  type: article
+  title: "Algebraic structures and the search for the theory of everything: Clifford algebras, spinors and supersymmetry"
+  author: ["Toppan, F."]
+  date: 2002
+  parent: {type: periodical, title: "notas de aula, IV Escola do CBPF, Rio de Janeiro"}
+
+wheeler2003:
+  type: article
+  title: Transformational principles latent in the theory of Clifford algebras
+  author: ["Wheeler, N."]
+  date: 2003
+  parent: {type: periodical, title: "notas, Reed College"}
+
+schwinger1952:
+  type: article
+  title: On angular momentum
+  author: ["Schwinger, J."]
+  date: 1952
+  parent: {type: periodical, title: "U.S. AEC Report NYO-3071"}

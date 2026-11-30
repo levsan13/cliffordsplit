@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it using the metadata below, together with the accompanying paper
+  (S. L. N. dos Santos and D. R. da Costa, "Closed-form split-operator propagators for Dirac-Weyl materials
+  with arbitrary pseudospin", in preparation).
+type: software
+title: "cliffordsplit: closed-form split-operator propagators for Dirac-Weyl materials with arbitrary pseudospin"
+authors:
+  - family-names: dos Santos
+    given-names: S. L. N.
+    affiliation: Departamento de Física, Universidade Federal do Ceará
+version: 0.1.0
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/levsan13/cliffordsplit"
+keywords:
+  - split-operator method
+  - Dirac materials
+  - Clifford algebra
+  - pseudospin
+  - wave-packet dynamics
+  - alpha-T3 model
+  - dice lattice

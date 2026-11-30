@@ -1,0 +1,26 @@
+{
+  "title": "cliffordsplit: closed-form split-operator propagators for Dirac-Weyl materials with arbitrary pseudospin",
+  "upload_type": "software",
+  "description": "Python package for wave-packet propagation in Dirac-Weyl materials with arbitrary pseudospin, using the split-operator method with closed-form momentum-space propagators. It covers the Clifford case (pseudospin 1/2 and four-band Clifford models such as BHZ and Luttinger), the cubic class (pseudospin 1, dice, Lieb and alpha-T3 lattices, Euler-Rodrigues formula), arbitrary pseudospin s (Sylvester formula and symmetric powers of the Clifford rotor) and non-Clifford four-band models such as bilayer graphene (biquadratic formula). It also includes magnetic and strain-induced gauge fields, time-dependent potentials, a transfer matrix for arbitrary pseudospin, unit tests, and the scripts that reproduce every figure and number of the accompanying paper.",
+  "creators": [
+    {
+      "name": "dos Santos, S. L. N.",
+      "affiliation": "Departamento de Física, Universidade Federal do Ceará"
+    }
+  ],
+  "license": "MIT",
+  "version": "0.1.0",
+  "keywords": [
+    "split-operator method",
+    "Dirac materials",
+    "Clifford algebra",
+    "Duffin-Kemmer-Petiau algebra",
+    "pseudospin",
+    "wave-packet dynamics",
+    "alpha-T3 model",
+    "dice lattice",
+    "Klein tunneling",
+    "Zitterbewegung"
+  ],
+  "notes": "Code accompanying the paper \"Closed-form split-operator propagators for Dirac-Weyl materials with arbitrary pseudospin\", by S. L. N. dos Santos and D. R. da Costa (in preparation)."
+}

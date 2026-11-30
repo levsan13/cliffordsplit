@@ -118,11 +118,11 @@ ${S_a,S_b}=2\delta_{ab}$, isoespectral se o espectro de $\hat n\cdot\mathbf S$ n
 
 ## Paper
 
-`paper/main.tex` (REVTeX 4.2, formato PRB em duas colunas) → `paper/main.pdf`: *Closed-form split-operator
+`paper/main.tex` (REVTeX 4.2, formato PRB em uma coluna) → `paper/main.pdf`: *Closed-form split-operator
 propagators for Dirac–Weyl materials with arbitrary pseudospin*. Bibliografia em `paper/refs.bib` (estilo
 `apsrev4-2`). As figuras vêm de `figures/en/` via `\graphicspath`; para submeter ao arXiv ou a uma revista,
-copie-as para junto do `.tex` (ou ajuste o caminho). Agradecimentos e a URL do repositório estão como
-`[...]` para preencher.
+copie-as para junto do `.tex` (ou ajuste o caminho). O paper aponta para este repositório,
+<https://github.com/levsan13/cliffordsplit>, na seção *Code availability*.
 
 ## Licença e citação
 

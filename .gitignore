@@ -16,7 +16,6 @@ results/log_*.txt
 
 # temporários de compilação
 docs/_*
-paper/_*
 
 # sistema
 .DS_Store

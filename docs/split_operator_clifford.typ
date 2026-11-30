@@ -47,6 +47,10 @@
   #v(0.3em)
   #text(size: 11pt)[De Clifford (pseudospin 1/2) a DKP (spin 1), spin 3/2 e SU(4)]
   #v(0.4em)
+  #text(size: 11pt)[S. L. N. dos Santos]
+  #v(0.1em)
+  #text(size: 9.5pt, style: "italic")[Departamento de Física, Universidade Federal do Ceará, Campus do Pici, 60455-900 Fortaleza, Ceará, Brasil]
+  #v(0.2em)
   #text(size: 9.5pt, fill: luma(90))[Projeto `cliffordsplit` — notas teóricas e resultados numéricos]
 ]
 

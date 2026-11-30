@@ -1,5 +1,8 @@
 # cliffordsplit — split-operator generalizado para Dirac–Weyl de pseudospin arbitrário
 
+Autor: S. L. N. dos Santos — Departamento de Física, Universidade Federal do Ceará (UFC), Campus do Pici,
+60455-900 Fortaleza, Ceará, Brasil
+
 Propagação numérica de pacotes de onda para Hamiltonianos
 
 $$H(\mathbf k) = \varepsilon_0(\mathbf k)\,I + \mathbf S\cdot\mathbf w(\mathbf k),$$
@@ -118,8 +121,8 @@ ${S_a,S_b}=2\delta_{ab}$, isoespectral se o espectro de $\hat n\cdot\mathbf S$ n
 `paper/main.tex` (REVTeX 4.2, formato PRB em duas colunas) → `paper/main.pdf`: *Closed-form split-operator
 propagators for Dirac–Weyl materials with arbitrary pseudospin*. Bibliografia em `paper/refs.bib` (estilo
 `apsrev4-2`). As figuras vêm de `figures/en/` via `\graphicspath`; para submeter ao arXiv ou a uma revista,
-copie-as para junto do `.tex` (ou ajuste o caminho). Autores, afiliação, agradecimentos e a URL do repositório
-estão como `[...]` para preencher.
+copie-as para junto do `.tex` (ou ajuste o caminho). Agradecimentos e a URL do repositório estão como
+`[...]` para preencher.
 
 ## Licença e citação
 

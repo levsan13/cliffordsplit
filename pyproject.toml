@@ -7,6 +7,7 @@ name = "cliffordsplit"
 version = "0.1.0"
 description = "Closed-form split-operator propagators for Dirac-Weyl Hamiltonians with arbitrary pseudospin (Clifford, DKP, spin-s, SU(4))"
 readme = "README.md"
+authors = [{ name = "S. L. N. dos Santos" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=2.0"]
 keywords = ["split-operator", "Dirac materials", "Clifford algebra", "pseudospin", "wave packet", "alpha-T3", "dice lattice"]

@@ -124,6 +124,6 @@ propagators for Dirac–Weyl materials with arbitrary pseudospin*. Bibliografia 
 copie-as para junto do `.tex` (ou ajuste o caminho). O paper aponta para este repositório,
 <https://github.com/levsan13/cliffordsplit>, na seção *Code availability*.
 
-## Licença e citação
+## Licença
 
-A definir pelos autores. Sem um arquivo `LICENSE`, o código fica com todos os direitos reservados.
+MIT, veja [LICENSE](LICENSE).

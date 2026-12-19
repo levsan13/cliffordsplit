@@ -1,0 +1,1110 @@
+{
+  "maquina": {
+    "data": "2026-12-18T20:52:46",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "nucleos_fisicos": 10,
+    "threads_logicas": 16,
+    "threads_numpy_fft": 1,
+    "threads_scipy_fft": 16,
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cliffordsplit": "0.1.0",
+    "commit": "4d43566",
+    "variaveis_de_threads": {},
+    "nota": "notebook; código da Fase 0 (antes do backend)"
+  },
+  "config": {
+    "dx": 0.4,
+    "dt": 0.05,
+    "passos": 50,
+    "aquecimento": 5,
+    "repeticoes_decomposicao": 10,
+    "potencial": "escalar gaussiano V0=0.5, largura L/8, centrado na origem",
+    "estado_inicial": "pacote gaussiano, largura L/16, k0=(1, 0)",
+    "dtype": "complex128"
+  },
+  "resultados": [
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.03302910001366399,
+      "passo_s": 0.041247177998593544,
+      "passo_desvio_s": 0.0037154010505659474,
+      "passo_min_s": 0.03598040000360925,
+      "norma_final": 1.0000000000000175,
+      "fft_ifft_s": 0.03451530000020284,
+      "apply_s": 0.00893447999987984
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.03302910001366399,
+      "passo_s": 0.021460997999529354,
+      "passo_desvio_s": 0.0019502210240452543,
+      "passo_min_s": 0.0185061000083806,
+      "norma_final": 1.0000000000000175,
+      "fft_ifft_s": 0.014128570001048502,
+      "apply_s": 0.00966513000021223
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.03302910001366399,
+      "passo_s": 0.04672840200044447,
+      "passo_desvio_s": 0.0039600069282669445,
+      "passo_min_s": 0.04067390000273008,
+      "norma_final": 1.0000000000000182,
+      "fft_ifft_s": 0.03476489000022411,
+      "apply_s": 0.009194589999970049
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.03302910001366399,
+      "passo_s": 0.025045598000288008,
+      "passo_desvio_s": 0.0023421758290624473,
+      "passo_min_s": 0.0216935999924317,
+      "norma_final": 1.0000000000000182,
+      "fft_ifft_s": 0.011509720000321976,
+      "apply_s": 0.008920319999742788
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.1580550999933621,
+      "passo_s": 0.07028200999833643,
+      "passo_desvio_s": 0.004622791865553788,
+      "passo_min_s": 0.060486599992145784,
+      "norma_final": 1.0000000000000189,
+      "fft_ifft_s": 0.04989868999982718,
+      "apply_s": 0.018892519999644718
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.1580550999933621,
+      "passo_s": 0.038440366001159416,
+      "passo_desvio_s": 0.0037969720588764315,
+      "passo_min_s": 0.033333700004732236,
+      "norma_final": 1.0000000000000189,
+      "fft_ifft_s": 0.018372470000758766,
+      "apply_s": 0.023658000001159963
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.1580550999933621,
+      "passo_s": 0.07975008199980949,
+      "passo_desvio_s": 0.00529549128763499,
+      "passo_min_s": 0.06844149999960791,
+      "norma_final": 1.0000000000000193,
+      "fft_ifft_s": 0.05186136000120314,
+      "apply_s": 0.024088860000483693
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.1580550999933621,
+      "passo_s": 0.048100278000638354,
+      "passo_desvio_s": 0.005031869966187071,
+      "passo_min_s": 0.03841120000288356,
+      "norma_final": 1.0000000000000193,
+      "fft_ifft_s": 0.020452269999077545,
+      "apply_s": 0.022504059999482705
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.11353280000912491,
+      "passo_s": 0.10637355199898593,
+      "passo_desvio_s": 0.007006255010318137,
+      "passo_min_s": 0.09588789999543224,
+      "norma_final": 1.0000000000000164,
+      "fft_ifft_s": 0.07138460999995004,
+      "apply_s": 0.0397072499996284
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.11353280000912491,
+      "passo_s": 0.06423377999803051,
+      "passo_desvio_s": 0.004669180519320044,
+      "passo_min_s": 0.05593770000268705,
+      "norma_final": 1.0000000000000164,
+      "fft_ifft_s": 0.0271268999989843,
+      "apply_s": 0.037687399999413174
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.11353280000912491,
+      "passo_s": 0.11984264399943641,
+      "passo_desvio_s": 0.007788201352750885,
+      "passo_min_s": 0.10447690000000875,
+      "norma_final": 1.0000000000000164,
+      "fft_ifft_s": 0.0672193000005791,
+      "apply_s": 0.03278588999964995
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.11353280000912491,
+      "passo_s": 0.06361813800001982,
+      "passo_desvio_s": 0.006301964625694871,
+      "passo_min_s": 0.05907899999874644,
+      "norma_final": 1.0000000000000164,
+      "fft_ifft_s": 0.021927850000793114,
+      "apply_s": 0.03307526999997208
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.13926679998985492,
+      "passo_s": 0.0931782939992263,
+      "passo_desvio_s": 0.0056507358220133355,
+      "passo_min_s": 0.08628849999513477,
+      "norma_final": 1.0000000000000158,
+      "fft_ifft_s": 0.05787560000026133,
+      "apply_s": 0.032423240000207444
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.13926679998985492,
+      "passo_s": 0.053109605998615736,
+      "passo_desvio_s": 0.0012079576576072822,
+      "passo_min_s": 0.050599599999259226,
+      "norma_final": 1.0000000000000158,
+      "fft_ifft_s": 0.021044670000264887,
+      "apply_s": 0.034844329999759796
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.13926679998985492,
+      "passo_s": 0.10121159800095483,
+      "passo_desvio_s": 0.003788695610008162,
+      "passo_min_s": 0.0960281000006944,
+      "norma_final": 1.000000000000016,
+      "fft_ifft_s": 0.057074710000597405,
+      "apply_s": 0.03210086999897612
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.13926679998985492,
+      "passo_s": 0.06443194199848222,
+      "passo_desvio_s": 0.0032752765528065225,
+      "passo_min_s": 0.06003390000842046,
+      "norma_final": 1.000000000000016,
+      "fft_ifft_s": 0.022262440000486095,
+      "apply_s": 0.03294234000059078
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.33621530000527855,
+      "passo_s": 0.09909291400050278,
+      "passo_desvio_s": 0.009902429829720583,
+      "passo_min_s": 0.08849089998693671,
+      "norma_final": 1.0000000000000173,
+      "fft_ifft_s": 0.061323529999936,
+      "apply_s": 0.03441151000006357
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.33621530000527855,
+      "passo_s": 0.05558721800072817,
+      "passo_desvio_s": 0.002893265833109937,
+      "passo_min_s": 0.051633999988553114,
+      "norma_final": 1.0000000000000173,
+      "fft_ifft_s": 0.020964460000686812,
+      "apply_s": 0.03380663999996614
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.33621530000527855,
+      "passo_s": 0.10224005999800284,
+      "passo_desvio_s": 0.006086521508819057,
+      "passo_min_s": 0.09555620000173803,
+      "norma_final": 1.0000000000000173,
+      "fft_ifft_s": 0.05703772000124445,
+      "apply_s": 0.03468047000060324
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        512,
+        512
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.33621530000527855,
+      "passo_s": 0.06554789399990113,
+      "passo_desvio_s": 0.0051817251949732804,
+      "passo_min_s": 0.05936640000436455,
+      "norma_final": 1.0000000000000173,
+      "fft_ifft_s": 0.021477620000950992,
+      "apply_s": 0.03370944000052987
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.10791259999678005,
+      "passo_s": 0.17468478800001322,
+      "passo_desvio_s": 0.011476212408733349,
+      "passo_min_s": 0.163408000007621,
+      "norma_final": 1.0000000000000158,
+      "fft_ifft_s": 0.13879882999899565,
+      "apply_s": 0.04517349999950966
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.10791259999678005,
+      "passo_s": 0.10662175599922193,
+      "passo_desvio_s": 0.012140353993607958,
+      "passo_min_s": 0.08496000000741333,
+      "norma_final": 1.0000000000000158,
+      "fft_ifft_s": 0.0625899099992239,
+      "apply_s": 0.03587697000039043
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.10791259999678005,
+      "passo_s": 0.22708559799997602,
+      "passo_desvio_s": 0.01858730081568475,
+      "passo_min_s": 0.1949562999943737,
+      "norma_final": 1.0000000000000162,
+      "fft_ifft_s": 0.1963168799993582,
+      "apply_s": 0.03796585000091
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.10791259999678005,
+      "passo_s": 0.12619670999905794,
+      "passo_desvio_s": 0.012575225577015242,
+      "passo_min_s": 0.09967300000425894,
+      "norma_final": 1.0000000000000162,
+      "fft_ifft_s": 0.07558400000125402,
+      "apply_s": 0.034957910000230186
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.5777621000015642,
+      "passo_s": 0.3637106339991442,
+      "passo_desvio_s": 0.02639160959026418,
+      "passo_min_s": 0.31903100000636186,
+      "norma_final": 1.0000000000000153,
+      "fft_ifft_s": 0.2804272099994705,
+      "apply_s": 0.08289035999914632
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.5777621000015642,
+      "passo_s": 0.1891424900011043,
+      "passo_desvio_s": 0.01289588435613196,
+      "passo_min_s": 0.16102900000987574,
+      "norma_final": 1.0000000000000153,
+      "fft_ifft_s": 0.100610769999912,
+      "apply_s": 0.08049571000010473
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.5777621000015642,
+      "passo_s": 0.38918385799974203,
+      "passo_desvio_s": 0.02622903534089193,
+      "passo_min_s": 0.3457483000092907,
+      "norma_final": 1.0000000000000153,
+      "fft_ifft_s": 0.25631796999950895,
+      "apply_s": 0.08550736000033794
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.5777621000015642,
+      "passo_s": 0.21705670799856308,
+      "passo_desvio_s": 0.015121827251933671,
+      "passo_min_s": 0.18671369999356102,
+      "norma_final": 1.0000000000000153,
+      "fft_ifft_s": 0.10539991999976336,
+      "apply_s": 0.08517901000013808
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.36081209999974817,
+      "passo_s": 0.4733474180003395,
+      "passo_desvio_s": 0.04044021686127542,
+      "passo_min_s": 0.3996071000001393,
+      "norma_final": 1.0000000000000167,
+      "fft_ifft_s": 0.2706458300002851,
+      "apply_s": 0.1314506099995924
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.36081209999974817,
+      "passo_s": 0.23065028199955123,
+      "passo_desvio_s": 0.005423100352634009,
+      "passo_min_s": 0.2169984999927692,
+      "norma_final": 1.0000000000000167,
+      "fft_ifft_s": 0.11152363999863155,
+      "apply_s": 0.13881854000064778
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.36081209999974817,
+      "passo_s": 0.4406231239999761,
+      "passo_desvio_s": 0.010530336874230049,
+      "passo_min_s": 0.42709919999470003,
+      "norma_final": 1.0000000000000167,
+      "fft_ifft_s": 0.2735899799998151,
+      "apply_s": 0.13265011000039523
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.36081209999974817,
+      "passo_s": 0.2691949160001241,
+      "passo_desvio_s": 0.006272035573050827,
+      "passo_min_s": 0.2561767000006512,
+      "norma_final": 1.0000000000000167,
+      "fft_ifft_s": 0.10318072000081883,
+      "apply_s": 0.13508977000019512
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.5720505999925081,
+      "passo_s": 0.4038566100003663,
+      "passo_desvio_s": 0.00472961934747318,
+      "passo_min_s": 0.39522730000317097,
+      "norma_final": 1.000000000000012,
+      "fft_ifft_s": 0.2729163500000141,
+      "apply_s": 0.13366339999920457
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.5720505999925081,
+      "passo_s": 0.2352939559990773,
+      "passo_desvio_s": 0.00537292386790034,
+      "passo_min_s": 0.2261207999981707,
+      "norma_final": 1.000000000000012,
+      "fft_ifft_s": 0.1028623799997149,
+      "apply_s": 0.13413136000017403
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.5720505999925081,
+      "passo_s": 0.4703280899990932,
+      "passo_desvio_s": 0.038425114664008664,
+      "passo_min_s": 0.43484459999308456,
+      "norma_final": 1.0000000000000124,
+      "fft_ifft_s": 0.33172335999988717,
+      "apply_s": 0.14420222000044305
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.5720505999925081,
+      "passo_s": 0.3131426899987855,
+      "passo_desvio_s": 0.017805052220177826,
+      "passo_min_s": 0.27214299999468494,
+      "norma_final": 1.0000000000000124,
+      "fft_ifft_s": 0.12789631000050578,
+      "apply_s": 0.14636549999995624
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 1.3807556999963708,
+      "passo_s": 0.47632424799900036,
+      "passo_desvio_s": 0.02185657290701263,
+      "passo_min_s": 0.43981679998978507,
+      "norma_final": 1.0000000000000149,
+      "fft_ifft_s": 0.3229130499996245,
+      "apply_s": 0.14339020000043093
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 1.3807556999963708,
+      "passo_s": 0.2736540719991899,
+      "passo_desvio_s": 0.013274248989883058,
+      "passo_min_s": 0.2510197999945376,
+      "norma_final": 1.0000000000000149,
+      "fft_ifft_s": 0.12691236000100617,
+      "apply_s": 0.1480796100004227
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 1.3807556999963708,
+      "passo_s": 0.5105612559989094,
+      "passo_desvio_s": 0.026241144808751636,
+      "passo_min_s": 0.4693107999919448,
+      "norma_final": 1.0000000000000149,
+      "fft_ifft_s": 0.33694706999958723,
+      "apply_s": 0.14409200999944005
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        1024,
+        1024
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 1.3807556999963708,
+      "passo_s": 0.3285513759998139,
+      "passo_desvio_s": 0.024863985544093897,
+      "passo_min_s": 0.2803478999994695,
+      "norma_final": 1.0000000000000149,
+      "fft_ifft_s": 0.13607011999993118,
+      "apply_s": 0.15444150999974227
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 0.4785722000087844,
+      "passo_s": 1.0040756940000575,
+      "passo_desvio_s": 0.06860911408505604,
+      "passo_min_s": 0.8824362000013934,
+      "norma_final": 1.0000000000000129,
+      "fft_ifft_s": 0.8358958299999358,
+      "apply_s": 0.14404425999964587
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 0.4785722000087844,
+      "passo_s": 0.43386419600021325,
+      "passo_desvio_s": 0.02329013588381987,
+      "passo_min_s": 0.3967422000132501,
+      "norma_final": 1.0000000000000129,
+      "fft_ifft_s": 0.28976181999896655,
+      "apply_s": 0.15161838000058198
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 0.4785722000087844,
+      "passo_s": 1.0412494999996853,
+      "passo_desvio_s": 0.1303496989436097,
+      "passo_min_s": 0.8690917000058107,
+      "norma_final": 1.0000000000000127,
+      "fft_ifft_s": 0.6938203800003976,
+      "apply_s": 0.1302494100003969
+    },
+    {
+      "material": "grafeno",
+      "N": 2,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 0.4785722000087844,
+      "passo_s": 0.4927455140001257,
+      "passo_desvio_s": 0.054185687296007395,
+      "passo_min_s": 0.4218609999952605,
+      "norma_final": 1.0000000000000127,
+      "fft_ifft_s": 0.28503748000075574,
+      "apply_s": 0.1442783500009682
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 2.282468899997184,
+      "passo_s": 1.669620209999848,
+      "passo_desvio_s": 0.08130222830280154,
+      "passo_min_s": 1.4408049000048777,
+      "norma_final": 1.0000000000000115,
+      "fft_ifft_s": 1.2976646700000856,
+      "apply_s": 0.3629927999994834
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 2.282468899997184,
+      "passo_s": 0.8382296859982307,
+      "passo_desvio_s": 0.030758330525954322,
+      "passo_min_s": 0.7681529999972554,
+      "norma_final": 1.0000000000000115,
+      "fft_ifft_s": 0.4727198300010059,
+      "apply_s": 0.3655366000006325
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 2.282468899997184,
+      "passo_s": 2.1238176159994326,
+      "passo_desvio_s": 0.2595119419618881,
+      "passo_min_s": 1.634906699997373,
+      "norma_final": 1.0000000000000113,
+      "fft_ifft_s": 1.9184843700000784,
+      "apply_s": 0.4644433099994785
+    },
+    {
+      "material": "dice",
+      "N": 3,
+      "metodo": "isospectral",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 2.282468899997184,
+      "passo_s": 1.2941730840000674,
+      "passo_desvio_s": 0.10280620852038674,
+      "passo_min_s": 1.0179143999994267,
+      "norma_final": 1.0000000000000113,
+      "fft_ifft_s": 0.5946781999999076,
+      "apply_s": 0.4695295700003044
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 1.8884332999878097,
+      "passo_s": 3.409659412000037,
+      "passo_desvio_s": 0.18281822948461607,
+      "passo_min_s": 2.8425526000064565,
+      "norma_final": 1.0000000000000135,
+      "fft_ifft_s": 2.2900394700001927,
+      "apply_s": 0.7246999299997696
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 1.8884332999878097,
+      "passo_s": 1.5124851519998628,
+      "passo_desvio_s": 0.09166459959693696,
+      "passo_min_s": 1.385094500001287,
+      "norma_final": 1.0000000000000135,
+      "fft_ifft_s": 0.8811568000004627,
+      "apply_s": 0.7807979799996246
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 1.8884332999878097,
+      "passo_s": 3.4314919899997767,
+      "passo_desvio_s": 0.13962797576181113,
+      "passo_min_s": 3.1443434999964666,
+      "norma_final": 1.0000000000000138,
+      "fft_ifft_s": 2.364300039999944,
+      "apply_s": 0.7344932000007247
+    },
+    {
+      "material": "bhz",
+      "N": 4,
+      "metodo": "clifford",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 1.8884332999878097,
+      "passo_s": 1.8281305459994472,
+      "passo_desvio_s": 0.05511774199050022,
+      "passo_min_s": 1.7337039999983972,
+      "norma_final": 1.0000000000000138,
+      "fft_ifft_s": 0.8825874899994233,
+      "apply_s": 0.7261648100000457
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 3.093187199992826,
+      "passo_s": 3.3098632799991172,
+      "passo_desvio_s": 0.05106442103108898,
+      "passo_min_s": 3.196080499998061,
+      "norma_final": 1.0000000000000135,
+      "fft_ifft_s": 2.55125970000081,
+      "apply_s": 0.7957496200004244
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 3.093187199992826,
+      "passo_s": 1.6777167820002068,
+      "passo_desvio_s": 0.06377145608577178,
+      "passo_min_s": 1.558133500002441,
+      "norma_final": 1.0000000000000135,
+      "fft_ifft_s": 0.8983838799991645,
+      "apply_s": 0.8114412100010668
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 3.093187199992826,
+      "passo_s": 3.7885512299978292,
+      "passo_desvio_s": 0.11051742493248723,
+      "passo_min_s": 3.5704146000061883,
+      "norma_final": 1.0000000000000138,
+      "fft_ifft_s": 2.7082966300004045,
+      "apply_s": 0.8548835499997949
+    },
+    {
+      "material": "spin-3/2-sym3",
+      "N": 4,
+      "metodo": "spin-rotation",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 3.093187199992826,
+      "passo_s": 1.9940145600002142,
+      "passo_desvio_s": 0.08396198363292147,
+      "passo_min_s": 1.8180879999999888,
+      "norma_final": 1.0000000000000138,
+      "fft_ifft_s": 0.9262477399999625,
+      "apply_s": 0.8216368099994724
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "numpy",
+      "montagem_U_s": 12.544026800009306,
+      "passo_s": 3.1133622620013193,
+      "passo_desvio_s": 0.25759425915992046,
+      "passo_min_s": 2.5951460000069346,
+      "norma_final": 1.0000000000000109,
+      "fft_ifft_s": 2.7282648299995342,
+      "apply_s": 0.8256140599987702
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": false,
+      "fft": "scipy",
+      "montagem_U_s": 12.544026800009306,
+      "passo_s": 1.6048309100011828,
+      "passo_desvio_s": 0.12262495695667551,
+      "passo_min_s": 1.4531482000020333,
+      "norma_final": 1.0000000000000109,
+      "fft_ifft_s": 0.7681451200012817,
+      "apply_s": 0.706260449999536
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "numpy",
+      "montagem_U_s": 12.544026800009306,
+      "passo_s": 3.4778127539993147,
+      "passo_desvio_s": 0.18533643167160374,
+      "passo_min_s": 3.023828699995647,
+      "norma_final": 1.000000000000011,
+      "fft_ifft_s": 2.4924171000006026,
+      "apply_s": 0.7992154299994582
+    },
+    {
+      "material": "bicamada",
+      "N": 4,
+      "metodo": "biquadratic",
+      "grade": [
+        2048,
+        2048
+      ],
+      "potencial": true,
+      "fft": "scipy",
+      "montagem_U_s": 12.544026800009306,
+      "passo_s": 1.7041893979997258,
+      "passo_desvio_s": 0.3947165635997418,
+      "passo_min_s": 1.1852272000105586,
+      "norma_final": 1.000000000000011,
+      "fft_ifft_s": 0.5084256800008007,
+      "apply_s": 0.5912222699989798
+    }
+  ]
+}

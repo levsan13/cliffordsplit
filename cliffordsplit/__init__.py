@@ -15,6 +15,7 @@ from .grid import Grid
 from .kinetic import AlgebraicKinetic, MatrixKinetic
 from .potentials import ScalarPotential, AlgebraicPotential, MatrixPotential
 from .split_operator import SplitOperator
-from . import materials, wavepackets, observables, gauge, transfer
+from .backend import to_device, to_host
+from . import materials, wavepackets, observables, gauge, transfer, backend
 
 __version__ = "0.1.0"

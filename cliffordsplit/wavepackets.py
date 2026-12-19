@@ -12,10 +12,11 @@ def gaussian_envelope(grid, center, width, k0):
     center = np.broadcast_to(np.atleast_1d(center), (grid.ndim,))
     width = np.broadcast_to(np.atleast_1d(width), (grid.ndim,))
     k0 = np.broadcast_to(np.atleast_1d(k0), (grid.ndim,))
-    arg = np.zeros(grid.shape, dtype=complex)
+    xp = getattr(grid, "xp", np)
+    arg = xp.zeros(grid.shape, dtype=complex)
     for X, c, w, k in zip(grid.X, center, width, k0):
         arg += -((X - c) ** 2) / (2 * w ** 2) + 1j * k * X
-    return np.exp(arg)
+    return xp.exp(arg)
 
 
 def gaussian(grid, center, width, k0, spinor):
@@ -23,13 +24,14 @@ def gaussian(grid, center, width, k0, spinor):
     chi = np.asarray(spinor, dtype=complex)
     chi = chi / np.linalg.norm(chi)
     env = gaussian_envelope(grid, center, width, k0)
-    psi = chi.reshape((-1,) + (1,) * grid.ndim) * env
+    psi = getattr(grid, "xp", np).asarray(chi).reshape((-1,) + (1,) * grid.ndim) * env
     return psi / np.sqrt(norm(grid, psi))
 
 
 def band_packet(grid, kinetic, center, width, k0, bands, t=0.0):
     """Pacote gaussiano projetado na(s) banda(s) `bands` (índices em ordem crescente de
     energia) em cada k: phi(k) = A(k) P_b(k) chi_0, com chi_0 autovetor em k0 (gauge suave)."""
+    xp = getattr(grid, "xp", np)
     bands = np.atleast_1d(bands)
     env = gaussian_envelope(grid, center, width, k0)
     A = grid.fft(env)
@@ -37,12 +39,12 @@ def band_packet(grid, kinetic, center, width, k0, bands, t=0.0):
     # autovetor em k0
     k0v = np.broadcast_to(np.atleast_1d(k0), (grid.ndim,))
     K0 = [np.array([[kk]]) if grid.ndim == 2 else np.array([kk]) for kk in k0v]
-    _, V0 = band_eig(kinetic.hamiltonian(K0, t))
-    chi0 = V0.reshape(-1, V0.shape[-2], V0.shape[-1])[0][:, bands[0]]
+    _, V0 = band_eig(kinetic.hamiltonian(K0, t))             # em k0: sempre na CPU
+    chi0 = xp.asarray(V0.reshape(-1, V0.shape[-2], V0.shape[-1])[0][:, bands[0]])
     # projetor P_b(k) chi0
-    Vb = V[..., :, bands]                                    # (*g, N, nb)
-    coef = np.einsum("...ib,i->...b", np.conj(Vb), chi0)      # (*g, nb)
-    phi = np.einsum("...ib,...b->...i", Vb, coef)             # (*g, N)
-    phi = np.moveaxis(phi, -1, 0) * A
+    Vb = V[..., :, xp.asarray(bands)]                        # (*g, N, nb)
+    coef = xp.einsum("...ib,i->...b", xp.conj(Vb), chi0)      # (*g, nb)
+    phi = xp.einsum("...ib,...b->...i", Vb, coef)             # (*g, N)
+    phi = xp.moveaxis(phi, -1, 0) * A
     psi = grid.ifft(phi)
     return psi / np.sqrt(norm(grid, psi))

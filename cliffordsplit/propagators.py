@@ -6,7 +6,7 @@ Propagadores de um passo  U(k) = exp(-i tau H(k)),  tau = dt/hbar,  para
 calculados em forma fechada a partir da identidade polinomial satisfeita por S.
 
 Todos os propagadores recebem w com forma (n_geradores, *grade) (componentes reais)
-e devolvem U com forma (N, N, *grade).
+e devolvem U com forma (N, N, *grade), no mesmo backend de w (NumPy ou CuPy).
 
 Classes
 -------
@@ -23,6 +23,7 @@ from math import comb, factorial, sqrt
 
 from .algebras import (dot, is_clifford, direction_spectrum, lagrange_coefficients,
                        spin_matrices)
+from .backend import get_xp
 
 __all__ = ["CliffordPropagator", "IsospectralPropagator", "SpinRotationPropagator",
            "EighPropagator", "BiquadraticPropagator", "expm_hermitian", "matmul",
@@ -34,12 +35,12 @@ __all__ = ["CliffordPropagator", "IsospectralPropagator", "SpinRotationPropagato
 # ----------------------------------------------------------------------------------
 def matmul(A: np.ndarray, B: np.ndarray) -> np.ndarray:
     """Produto matricial ponto a ponto na grade: (N,N,*g) x (N,N,*g)."""
-    return np.einsum("ij...,jk...->ik...", A, B)
+    return get_xp(A, B).einsum("ij...,jk...->ik...", A, B)
 
 
 def apply(U: np.ndarray, psi: np.ndarray) -> np.ndarray:
     """(U psi)_i = sum_j U_ij psi_j ponto a ponto na grade."""
-    out = np.empty(psi.shape, dtype=complex)
+    out = get_xp(U, psi).empty(psi.shape, dtype=complex)
     for i in range(U.shape[0]):
         acc = U[i, 0] * psi[0]
         for j in range(1, U.shape[1]):
@@ -48,8 +49,8 @@ def apply(U: np.ndarray, psi: np.ndarray) -> np.ndarray:
     return out
 
 
-def _eye_field(N, grid_shape):
-    E = np.zeros((N, N) + tuple(grid_shape), dtype=complex)
+def _eye_field(N, grid_shape, xp=np):
+    E = xp.zeros((N, N) + tuple(grid_shape), dtype=complex)
     for i in range(N):
         E[i, i] = 1.0
     return E
@@ -57,16 +58,18 @@ def _eye_field(N, grid_shape):
 
 def expm_hermitian(H: np.ndarray, tau: float) -> np.ndarray:
     """exp(-i tau H) por diagonalização em lote. H: (N, N, *grade)."""
+    xp = get_xp(H)
     nd = H.ndim - 2
-    Hm = np.moveaxis(H, (0, 1), (nd, nd + 1))  # (*g, N, N)
-    e, V = np.linalg.eigh(Hm)
-    ph = np.exp(-1j * tau * e)
-    Um = (V * ph[..., None, :]) @ np.conj(np.swapaxes(V, -1, -2))
-    return np.moveaxis(Um, (nd, nd + 1), (0, 1))
+    Hm = xp.moveaxis(H, (0, 1), (nd, nd + 1))  # (*g, N, N)
+    e, V = xp.linalg.eigh(Hm)
+    ph = xp.exp(-1j * tau * e)
+    Um = (V * ph[..., None, :]) @ xp.conj(xp.swapaxes(V, -1, -2))
+    return xp.moveaxis(Um, (nd, nd + 1), (0, 1))
 
 
 def _norm(w):
-    return np.sqrt(np.sum(np.real(w) ** 2, axis=0))
+    xp = get_xp(w)
+    return xp.sqrt(xp.sum(xp.real(w) ** 2, axis=0))
 
 
 class BasePropagator:
@@ -78,20 +81,33 @@ class BasePropagator:
         self.mats = np.asarray(mats, dtype=complex)
         self.n_gen, self.dim = self.mats.shape[0], self.mats.shape[1]
 
+    def _on(self, name, xp):
+        """Tabela pequena (mats, C, autovalores...) no backend xp. As tabelas são calculadas
+        em NumPy; a cópia para a GPU é feita uma vez e guardada."""
+        arr = getattr(self, name)
+        if xp is np:
+            return arr
+        cache = self.__dict__.setdefault("_device_cache", {})
+        key = (name, xp.cuda.Device().id)
+        if key not in cache:
+            cache[key] = xp.asarray(arr)
+        return cache[key]
+
     def hamiltonian(self, w, eps0=None):
-        H = dot(w, self.mats)
+        H = dot(w, self._on("mats", get_xp(w)))
         if eps0 is not None:
             for i in range(self.dim):
                 H[i, i] = H[i, i] + eps0
         return H
 
     def __call__(self, w, tau: float, eps0=None) -> np.ndarray:
-        w = np.asarray(w, dtype=float)
+        xp = get_xp(w, eps0)
+        w = xp.asarray(w, dtype=float)
         if w.shape[0] != self.n_gen:
             raise ValueError(f"w deve ter {self.n_gen} componentes, recebeu {w.shape[0]}")
         U = self._u(w, tau)
         if eps0 is not None:
-            U = U * np.exp(-1j * tau * np.asarray(eps0))
+            U = U * xp.exp(-1j * tau * xp.asarray(eps0))
         return U
 
     def _u(self, w, tau):  # pragma: no cover
@@ -118,20 +134,23 @@ class CliffordPropagator(BasePropagator):
             raise ValueError("As matrizes não satisfazem {S_a,S_b} = 2 delta_ab.")
 
     def _u(self, w, tau):
+        xp = get_xp(w)
         nw = _norm(w)
-        c = np.cos(nw * tau)
-        sc = tau * np.sinc(nw * tau / np.pi)  # sin(|w| tau)/|w|, finito em w = 0
-        U = -1j * sc * dot(w, self.mats)
+        c = xp.cos(nw * tau)
+        sc = tau * xp.sinc(nw * tau / np.pi)  # sin(|w| tau)/|w|, finito em w = 0
+        U = -1j * sc * dot(w, self._on("mats", xp))
         for i in range(self.dim):
             U[i, i] += c
         return U
 
     def projectors(self, w):
         """Projetores nas bandas -|w| e +|w|: (1 -+ w.S/|w|)/2."""
+        xp = get_xp(w)
+        w = xp.asarray(w)
         nw = _norm(w)
-        X = dot(np.where(nw > 0, w / np.where(nw > 0, nw, 1), 0.0), self.mats)
-        E = _eye_field(self.dim, nw.shape)
-        return np.array([(E - X) / 2, (E + X) / 2])
+        X = dot(xp.where(nw > 0, w / xp.where(nw > 0, nw, 1), 0.0), self._on("mats", xp))
+        E = _eye_field(self.dim, nw.shape, xp)
+        return xp.stack([(E - X) / 2, (E + X) / 2])
 
     @property
     def eigenvalues(self):
@@ -161,34 +180,40 @@ class IsospectralPropagator(BasePropagator):
         self.degree = len(self.eigenvalues)
 
     def _powers(self, w):
+        xp = get_xp(w)
+        w = xp.asarray(w)
         nw = _norm(w)
-        safe = np.where(nw > 0, nw, 1.0)
-        X = dot(np.where(nw > 0, w / safe, 0.0), self.mats)
-        pw = [_eye_field(self.dim, nw.shape), X]
+        safe = xp.where(nw > 0, nw, 1.0)
+        X = dot(xp.where(nw > 0, w / safe, 0.0), self._on("mats", xp))
+        pw = [_eye_field(self.dim, nw.shape, xp), X]
         for _ in range(2, self.degree):
             pw.append(matmul(pw[-1], X))
         return nw, pw[: self.degree]
 
     def _u(self, w, tau):
+        xp = get_xp(w)
         nw, pw = self._powers(w)
         theta = nw * tau
-        phases = np.exp(-1j * np.multiply.outer(self.eigenvalues, theta))  # (d, *g)
-        U = np.zeros_like(pw[0])
+        phases = xp.exp(-1j * xp.multiply.outer(self._on("eigenvalues", xp), theta))  # (d, *g)
+        C = self._on("C", xp)
+        U = xp.zeros_like(pw[0])
         for p in range(self.degree):
-            cp = np.tensordot(self.C[:, p], phases, axes=1)
+            cp = xp.tensordot(C[:, p], phases, axes=1)
             U += cp * pw[p]
         return U
 
     def projectors(self, w):
         """Projetores espectrais Pi_j(w), j na ordem crescente de lambda_j."""
+        xp = get_xp(w)
         _, pw = self._powers(w)
-        return np.array([sum(self.C[j, p] * pw[p] for p in range(self.degree))
+        return xp.stack([sum(self.C[j, p] * pw[p] for p in range(self.degree))
                          for j in range(self.degree)])
 
     def polynomial_coefficients(self, theta):
         """c_p(theta) para inspeção analítica (theta escalar ou array)."""
-        phases = np.exp(-1j * np.multiply.outer(self.eigenvalues, np.asarray(theta)))
-        return np.tensordot(self.C.T, phases, axes=1)
+        xp = get_xp(theta)
+        phases = xp.exp(-1j * xp.multiply.outer(self._on("eigenvalues", xp), xp.asarray(theta)))
+        return xp.tensordot(self._on("C", xp).T, phases, axes=1)
 
 
 # ----------------------------------------------------------------------------------
@@ -231,24 +256,27 @@ class SpinRotationPropagator(BasePropagator):
                     terms.append((row, col, coef, p, n1 - p, q, n2 - q))
         self._terms = terms
 
-    def __call__(self, w, tau, eps0=None):
-        w = np.asarray(w, dtype=float)
+    @staticmethod
+    def _complete_w(w):
+        xp = get_xp(w)
+        w = xp.asarray(w, dtype=float)
         if w.shape[0] == 2:  # material 2D: completa com w_z = 0
-            w = np.concatenate([w, np.zeros((1,) + w.shape[1:])], axis=0)
-        return BasePropagator.__call__(self, w, tau, eps0)
+            w = xp.concatenate([w, xp.zeros((1,) + w.shape[1:])], axis=0)
+        return w
+
+    def __call__(self, w, tau, eps0=None):
+        return BasePropagator.__call__(self, self._complete_w(w), tau, eps0)
 
     def hamiltonian(self, w, eps0=None):
-        w = np.asarray(w, dtype=float)
-        if w.shape[0] == 2:
-            w = np.concatenate([w, np.zeros((1,) + w.shape[1:])], axis=0)
-        return BasePropagator.hamiltonian(self, w, eps0)
+        return BasePropagator.hamiltonian(self, self._complete_w(w), eps0)
 
     def spin_half_rotor(self, w, tau):
         """Rotor de Clifford u = exp(-i tau w.sigma/2) (as 4 entradas)."""
+        xp = get_xp(w)
         nw = _norm(w)
         half = nw * tau / 2
-        c = np.cos(half)
-        sn = (tau / 2) * np.sinc(half / np.pi)  # sin(|w| tau / 2)/|w|
+        c = xp.cos(half)
+        sn = (tau / 2) * xp.sinc(half / np.pi)  # sin(|w| tau / 2)/|w|
         wx, wy, wz = w
         a = c - 1j * sn * wz
         b = -1j * sn * (wx - 1j * wy)
@@ -257,16 +285,17 @@ class SpinRotationPropagator(BasePropagator):
         return a, b, cc, d
 
     def _u(self, w, tau):
+        xp = get_xp(w)
         a, b, c, d = self.spin_half_rotor(w, tau)
         n = self.two_s
-        pa = [np.ones_like(a)]
-        pb, pc, pd = [np.ones_like(a)], [np.ones_like(a)], [np.ones_like(a)]
+        pa = [xp.ones_like(a)]
+        pb, pc, pd = [xp.ones_like(a)], [xp.ones_like(a)], [xp.ones_like(a)]
         for _ in range(n):
             pa.append(pa[-1] * a)
             pb.append(pb[-1] * b)
             pc.append(pc[-1] * c)
             pd.append(pd[-1] * d)
-        D = np.zeros((n + 1, n + 1) + a.shape, dtype=complex)
+        D = xp.zeros((n + 1, n + 1) + a.shape, dtype=complex)
         for row, col, coef, ea, ec, eb, ed in self._terms:
             D[row, col] += coef * pa[ea] * pc[ec] * pb[eb] * pd[ed]
         return D
@@ -281,7 +310,7 @@ class EighPropagator(BasePropagator):
     name = "eigh"
 
     def _u(self, w, tau):
-        return expm_hermitian(dot(w, self.mats), tau)
+        return expm_hermitian(dot(w, self._on("mats", get_xp(w))), tau)
 
 
 # ----------------------------------------------------------------------------------
@@ -304,6 +333,7 @@ class BiquadraticPropagator:
     name = "biquadratic"
 
     def __call__(self, H: np.ndarray, tau: float, check: bool = True, degeneracy_tol: float = 1e-6):
+        xp = get_xp(H)
         N = H.shape[0]
         if N != 4:
             raise ValueError("BiquadraticPropagator espera H 4x4 com espectro {+-E1, +-E2}.")
@@ -313,30 +343,31 @@ class BiquadraticPropagator:
         tr_prod = lambda A, B: sum(A[i, j] * B[j, i] for i in range(N) for j in range(N))  # tr(AB)
         if check:
             t1, t3 = tr(H), tr(H3)
-            scale = np.max(np.abs(tr(H2))) + 1e-300
-            if np.max(np.abs(t1)) > 1e-9 * np.sqrt(scale) or np.max(np.abs(t3)) > 1e-9 * scale ** 1.5:
+            scale = float(xp.max(xp.abs(tr(H2)))) + 1e-300
+            if (float(xp.max(xp.abs(t1))) > 1e-9 * np.sqrt(scale)
+                    or float(xp.max(xp.abs(t3))) > 1e-9 * scale ** 1.5):
                 raise ValueError("Espectro não simétrico (tr H ou tr H^3 != 0).")
-        s = np.real(tr(H2)) / 2              # x1 + x2   (tr H^2 = 2(E1^2 + E2^2))
-        q = np.real(tr_prod(H2, H2)) / 2     # x1^2 + x2^2
-        disc = np.sqrt(np.maximum(2 * q - s * s, 0.0))
+        s = xp.real(tr(H2)) / 2              # x1 + x2   (tr H^2 = 2(E1^2 + E2^2))
+        q = xp.real(tr_prod(H2, H2)) / 2     # x1^2 + x2^2
+        disc = xp.sqrt(xp.maximum(2 * q - s * s, 0.0))
         x1 = (s + disc) / 2
-        x2 = np.maximum((s - disc) / 2, 0.0)
-        E1, E2 = np.sqrt(x1), np.sqrt(x2)
-        A1, A2 = np.cos(tau * E1), np.cos(tau * E2)
-        B1, B2 = tau * np.sinc(tau * E1 / np.pi), tau * np.sinc(tau * E2 / np.pi)
+        x2 = xp.maximum((s - disc) / 2, 0.0)
+        E1, E2 = xp.sqrt(x1), xp.sqrt(x2)
+        A1, A2 = xp.cos(tau * E1), xp.cos(tau * E2)
+        B1, B2 = tau * xp.sinc(tau * E1 / np.pi), tau * xp.sinc(tau * E2 / np.pi)
         # diferença dividida estável de A: -(tau^2/2) sinc(tau(E1+E2)/2) sinc(tau(E1-E2)/2)
-        dA = -(tau ** 2 / 2) * np.sinc(tau * (E1 + E2) / (2 * np.pi)) * np.sinc(tau * (E1 - E2) / (2 * np.pi))
+        dA = -(tau ** 2 / 2) * xp.sinc(tau * (E1 + E2) / (2 * np.pi)) * xp.sinc(tau * (E1 - E2) / (2 * np.pi))
         gap = x1 - x2
         near = gap <= degeneracy_tol * (x1 + 1.0 / tau ** 2)
-        dB = (B1 - B2) / np.where(near, 1.0, gap)
+        dB = (B1 - B2) / xp.where(near, 1.0, gap)
         # U = A2 - i B2 H + (H^2 - x2)(dA - i dB H)
         #   = (A2 - dA x2) + (-i B2 + i dB x2) H + dA H^2 - i dB H^3
         U = (-1j * (B2 - dB * x2)) * H + dA * H2 - 1j * dB * H3
         for i in range(N):
             U[i, i] += A2 - dA * x2
-        if np.any(near):
+        if bool(xp.any(near)):
             Ue = expm_hermitian(H, tau)
-            U = np.where(near, Ue, U)
+            U = xp.where(near, Ue, U)
         return U
 
 

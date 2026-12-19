@@ -18,6 +18,8 @@ from __future__ import annotations
 import numpy as np
 from math import sqrt
 
+from .backend import get_xp
+
 __all__ = [
     "pauli", "spin_matrices", "gamma_matrices", "alpha_t3_matrices", "lieb_matrices",
     "luttinger_gammas", "bhz_gammas", "dot", "anticommutator", "commutator",
@@ -150,9 +152,11 @@ def bhz_gammas() -> np.ndarray:
 # Utilitários
 # ----------------------------------------------------------------------------------
 def dot(w: np.ndarray, mats: np.ndarray) -> np.ndarray:
-    """w.S para w com forma (n, *grade) -> array (N, N, *grade)."""
-    w = np.asarray(w)
-    return np.tensordot(mats, w, axes=([0], [0]))
+    """w.S para w com forma (n, *grade) -> array (N, N, *grade). Roda no backend de w
+    (NumPy ou CuPy); as matrizes são copiadas para lá se preciso."""
+    xp = get_xp(w, mats)
+    w = xp.asarray(w)
+    return xp.tensordot(xp.asarray(mats), w, axes=([0], [0]))
 
 
 def anticommutator(a, b):

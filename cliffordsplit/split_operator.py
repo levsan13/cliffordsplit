@@ -5,6 +5,9 @@ r"""Split-operator (Strang) para spinores de N componentes:
 com U(k) = exp(-i dt H_0(k)/hbar) em forma fechada (Clifford, Sylvester, Sym^{2s}...).
 Se V = 0 o método é EXATO para qualquer dt (o único erro é o de discretização da grade).
 Para H_0 ou V dependentes do tempo usa-se o ponto médio t + dt/2 (continua O(dt^2)).
+
+O backend (NumPy ou CuPy) é o da grade: com Grid(..., backend="cupy"), U(k), e^{-iV dt/2}
+e psi ficam na GPU durante toda a evolução.
 """
 from __future__ import annotations
 
@@ -12,6 +15,7 @@ import numpy as np
 
 from .propagators import apply
 from .potentials import ScalarPotential
+from .backend import to_host
 
 __all__ = ["SplitOperator"]
 
@@ -64,8 +68,9 @@ class SplitOperator:
         return psi
 
     def evolve(self, psi0, n_steps, every=1, t0=0.0):
-        """Gerador: devolve (t, psi) em t0 e a cada `every` passos."""
-        psi = np.array(psi0, dtype=complex)
+        """Gerador: devolve (t, psi) em t0 e a cada `every` passos. psi fica no backend da
+        grade (é copiado para a GPU se a grade for 'cupy')."""
+        psi = getattr(self.grid, "xp", np).array(psi0, dtype=complex)
         t = t0
         yield t, psi
         for n in range(1, n_steps + 1):
@@ -76,7 +81,8 @@ class SplitOperator:
 
     def run(self, psi0, n_steps, observables=None, every=1, t0=0.0, keep=None):
         """Evolui e mede. observables = {nome: f(psi, t)}. keep = lista de instantes
-        (índices de amostragem) cujos psi devem ser guardados."""
+        (índices de amostragem) cujos psi devem ser guardados. Com a grade na GPU,
+        psi_final e os psi guardados ficam na GPU (use backend.to_host para trazê-los)."""
         observables = observables or {}
         out = {name: [] for name in observables}
         times, saved = [], {}
@@ -86,7 +92,7 @@ class SplitOperator:
                 out[name].append(f(psi, t))
             if keep is not None and i in keep:
                 saved[i] = psi.copy()
-        out = {k: np.array(v) for k, v in out.items()}
+        out = {k: np.array(to_host(v)) for k, v in out.items()}
         out["t"] = np.array(times)
         out["psi_final"] = psi
         if keep is not None:

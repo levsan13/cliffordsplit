@@ -19,6 +19,7 @@ from __future__ import annotations
 import numpy as np
 
 from .potentials import AlgebraicPotential
+from .backend import get_xp
 
 __all__ = ["magnetic_disk_A", "landau_strip_A", "minimal_coupling", "landau_levels"]
 
@@ -29,13 +30,14 @@ def magnetic_disk_A(X, Y, B0, R1, R2=None, center=(0.0, 0.0)):
 
     A = Phi(r)/(2 pi r^2) (-y, x): dentro do disco é o calibre simétrico B0/2 (-y, x).
     Devolve (A_x, A_y, B)."""
+    xp = get_xp(X, Y)
     R2 = 1.5 * R1 if R2 is None else R2
     x, y = X - center[0], Y - center[1]
     r2 = x * x + y * y
-    phi = np.where(r2 < R1 ** 2, np.pi * B0 * r2,
-                   np.where(r2 < R2 ** 2, np.pi * B0 * R1 ** 2 * (R2 ** 2 - r2) / (R2 ** 2 - R1 ** 2), 0.0))
-    fac = np.where(r2 > 0, phi / (2 * np.pi * np.where(r2 > 0, r2, 1.0)), B0 / 2)
-    B = np.where(r2 < R1 ** 2, B0, np.where(r2 < R2 ** 2, -B0 * R1 ** 2 / (R2 ** 2 - R1 ** 2), 0.0))
+    phi = xp.where(r2 < R1 ** 2, np.pi * B0 * r2,
+                   xp.where(r2 < R2 ** 2, np.pi * B0 * R1 ** 2 * (R2 ** 2 - r2) / (R2 ** 2 - R1 ** 2), 0.0))
+    fac = xp.where(r2 > 0, phi / (2 * np.pi * xp.where(r2 > 0, r2, 1.0)), B0 / 2)
+    B = xp.where(r2 < R1 ** 2, B0, xp.where(r2 < R2 ** 2, -B0 * R1 ** 2 / (R2 ** 2 - R1 ** 2), 0.0))
     return -fac * y, fac * x, B
 
 
@@ -46,14 +48,15 @@ def landau_strip_A(x, B0, x1, x2, comp_width=None):
 
     com Phi = B0 W. A segunda parte é uma faixa compensadora na borda direita da caixa
     (fluxo -Phi), para que A_y seja periódico. Devolve (A_y, B)."""
-    x = np.asarray(x)
+    xp = get_xp(x)
+    x = xp.asarray(x)
     W = x2 - x1
     cw = W if comp_width is None else comp_width
     c2 = x.max()
     c1 = c2 - cw
     Phi = B0 * W
-    Ay = B0 * np.clip(x - x1, 0, W) - Phi * np.clip((x - c1) / (c2 - c1), 0, 1)
-    B = np.where((x > x1) & (x < x2), B0, 0.0) - np.where((x > c1) & (x < c2), Phi / cw, 0.0)
+    Ay = B0 * xp.clip(x - x1, 0, W) - Phi * xp.clip((x - c1) / (c2 - c1), 0, 1)
+    B = xp.where((x > x1) & (x < x2), B0, 0.0) - xp.where((x > c1) & (x < c2), Phi / cw, 0.0)
     return Ay, B
 
 
@@ -66,13 +69,14 @@ def minimal_coupling(kinetic, A, v=1.0, valley=+1, pseudo=False, scalar=None, ch
     `scalar` (opcional) é um potencial escalar V(r) somado no mesmo passo.
     Só vale para w(k) linear em k (Dirac–Weyl); para termos k^2 o acoplamento não é local."""
     Ax, Ay = A
+    xp = get_xp(Ax, Ay)
     s = valley if pseudo else 1
     n_gen = kinetic.prop.n_gen if hasattr(kinetic, "prop") else 2
-    comps = [valley * v * charge * s * np.asarray(Ax), v * charge * s * np.asarray(Ay)]
-    shape = np.broadcast_shapes(np.shape(comps[0]), np.shape(comps[1]))
-    comps = [np.broadcast_to(c, shape) for c in comps]
-    comps += [np.zeros(shape)] * max(n_gen - 2, 0)   # massa / S_z etc. não acoplam a A
-    return AlgebraicPotential(kinetic.prop, np.array(comps), v0=scalar)
+    comps = [valley * v * charge * s * xp.asarray(Ax), v * charge * s * xp.asarray(Ay)]
+    shape = np.broadcast_shapes(comps[0].shape, comps[1].shape)
+    comps = [xp.broadcast_to(c, shape) for c in comps]
+    comps += [xp.zeros(shape)] * max(n_gen - 2, 0)   # massa / S_z etc. não acoplam a A
+    return AlgebraicPotential(kinetic.prop, xp.stack(comps), v0=scalar)
 
 
 def landau_levels(mats, B, v=1.0, nmax=200, keep=None):

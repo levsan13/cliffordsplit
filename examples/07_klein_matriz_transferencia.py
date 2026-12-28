@@ -16,7 +16,7 @@ import os
 
 import numpy as np
 
-from _common import plt, savefig, save_json, C, RES_PT
+from _common import plt, savefig, save_json, C, COLUNA, RES_PT
 import cliffordsplit as cs
 from cliffordsplit.transfer import transmission, Region
 
@@ -70,9 +70,8 @@ savefig(fig, "07a_klein_tm_vs_split.png")
 # ------------------------------------------------------------------ (B)
 ang_g = np.linspace(0, 85, 86)
 e_g = np.linspace(0.02, 1.5, 149)
-fig, axs = plt.subplots(2, 2, figsize=(8.4, 6.0), sharex=True, sharey=True)
 maps = {}
-for ax, (name, (mats, v, col)) in zip(axs.ravel(), models.items()):
+for name, (mats, v, col) in models.items():
     Tm = np.full((len(e_g), len(ang_g)), np.nan)
     for i, e in enumerate(e_g * V0):
         if abs(e - V0) < 1e-6:
@@ -80,18 +79,23 @@ for ax, (name, (mats, v, col)) in zip(axs.ravel(), models.items()):
         for j, a in enumerate(ang_g):
             Tm[i, j] = T_barrier(mats, v, e, e * np.sin(np.deg2rad(a)))[0]
     maps[name] = Tm
-    im = ax.imshow(Tm, origin="lower", aspect="auto", extent=(0, 85, e_g[0], e_g[-1]), vmin=0, vmax=1,
-                   cmap="viridis", interpolation="nearest")
-    ax.axhline(0.5, color="w", lw=0.6, ls="--")
-    ax.set_title(name, fontsize=9)
-    ax.grid(False)
-for ax in axs[1]:
-    ax.set_xlabel("$\\varphi$ (graus)")
-for ax in axs[:, 0]:
-    ax.set_ylabel("$E/V_0$")
-fig.colorbar(im, ax=axs, shrink=0.85, label="$T$")
-fig.suptitle(f"Transmissão por barreira retangular ($V_0$={V0:g}, $D$={D:g}); tracejado: $E=V_0/2$", fontsize=10)
-savefig(fig, "07b_mapas_transmissao.png")
+
+with plt.rc_context(COLUNA):            # figura de uma coluna
+    fig, axs = plt.subplots(2, 2, figsize=(3.4, 2.6), sharex=True, sharey=True, layout="constrained")
+    for ax, (name, Tm) in zip(axs.ravel(), maps.items()):
+        im = ax.imshow(Tm, origin="lower", aspect="auto", extent=(0, 85, e_g[0], e_g[-1]), vmin=0, vmax=1,
+                       cmap="viridis", interpolation="nearest")
+        ax.axhline(0.5, color="w", lw=0.6, ls="--")
+        ax.set_title(name, fontsize=7.5, pad=3)
+        ax.set_xticks([0, 30, 60])
+        ax.set_yticks([0.5, 1.0, 1.5])
+        ax.grid(False)
+    for ax in axs[1]:
+        ax.set_xlabel("$\\varphi$ (graus)")
+    for ax in axs[:, 0]:
+        ax.set_ylabel("$E/V_0$")
+    fig.colorbar(im, ax=axs, shrink=0.9, aspect=25, label="$T$")
+    savefig(fig, "07b_mapas_transmissao.png")
 
 # ------------------------------------------------------------------ (C)
 mats32, v32, _ = models["spin-3/2 (RSW)"]

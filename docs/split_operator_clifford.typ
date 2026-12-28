@@ -435,8 +435,8 @@ linha $E = V_0 \/ 2$ é especial só para o pseudospin 1.
 ) <fig:tm>
 
 #figure(
-  image("../figures/07b_mapas_transmissao.png", width: 82%),
-  caption: [$T(phi, E\/V_0)$ para uma barreira retangular ($V_0 = 2$, $D = 8$). A faixa branca em $E = V_0$ é a
+  image("../figures/07b_mapas_transmissao.png", width: 66%),
+  caption: [$T(phi, E\/V_0)$ para uma barreira retangular ($V_0 = 2$, $D = 8$). Tracejado: $E = V_0\/2$. A faixa branca em $E = V_0$ é a
   energia da banda plana no interior da barreira (singular para spin inteiro e excluída dos quatro mapas).],
 ) <fig:mapas>
 
@@ -488,7 +488,7 @@ A @fig:vale2d mostra o mesmo efeito num pacote 2D: a 40°, a fração transmitid
 $K$ e #fx(gj.C.Kp, d: 3) no vale $K'$.
 
 #figure(
-  image("../figures/06a_niveis_landau.png", width: 80%),
+  image("../figures/06a_niveis_landau.png", width: 66%),
   caption: [Espectro de $chevron.l psi(0)|psi(t) chevron.r$ (campo $B = #gj.A.B$ num disco de raio 40, $T = 400$).
   Linhas pontilhadas: níveis de Landau exatos. O pico em $E = 0$ no dice e no $alpha$-T#sub[3] é a banda plana,
   que sobrevive ao campo.],

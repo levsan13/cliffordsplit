@@ -78,6 +78,10 @@ plt.rcParams.update({
     "lines.linewidth": 1.6,
 })
 
+# estilo das figuras de uma coluna do paper: desenhadas no tamanho real (3,4 pol), letras de 7 a 8 pt
+COLUNA = {"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+          "legend.fontsize": 7, "savefig.dpi": 600}
+
 # paleta categórica (ordem fixa por pseudospin)
 C = {
     "s12": "#2a6fdb",   # pseudospin 1/2 (grafeno)

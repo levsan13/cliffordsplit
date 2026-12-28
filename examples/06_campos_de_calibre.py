@@ -14,12 +14,14 @@ e v S.A(r) (espaço real, LOCAL), ambos exponenciados com a mesma forma fechada.
 """
 import numpy as np
 
-from _common import plt, savefig, save_json, C
+from _common import plt, savefig, save_json, C, COLUNA
 import cliffordsplit as cs
 from cliffordsplit import materials as mat
 from cliffordsplit.gauge import magnetic_disk_A, landau_strip_A, minimal_coupling, landau_levels
 from cliffordsplit.observables import density, probability_in
 from cliffordsplit.transfer import transmission, Region
+
+plt.rcParams.update(COLUNA)         # todas as figuras deste script têm uma coluna de largura
 
 # =============================================================== (A) níveis de Landau
 B0 = 0.1
@@ -67,19 +69,19 @@ for name, kin, mats, col in casesA:
     print(f"(A) {name:28s} níveis exatos |E|<1.05: {len(exact):3d}  picos: {len(dev):3d}  "
           f"max distância pico-nível = {max(dev):.1e}", flush=True)
 
-fig, axs = plt.subplots(len(casesA), 1, figsize=(7.0, 1.55 * len(casesA)), sharex=True)
+fig, axs = plt.subplots(len(casesA), 1, figsize=(3.4, 2.75), sharex=True)
 for ax, (name, (S, exact, col)) in zip(axs, specs.items()):
     for e in exact:
-        ax.axvline(e, color=C["grey"], lw=0.6, ls=":")
-    ax.plot(Egrid, S, color=col, lw=1.2)
+        ax.axvline(e, color=C["grey"], lw=0.5, ls=":")
+    ax.plot(Egrid, S, color=col, lw=0.9)
     ax.set_yticks([])
+    ax.set_xlim(-1.1, 1.1)
     ax.set_ylim(0, 1.08)
-    ax.text(0.01, 0.82, name, transform=ax.transAxes, fontsize=8.5)
+    ax.text(0.01, 0.95, name, transform=ax.transAxes, fontsize=7, va="top",
+            bbox=dict(fc="white", ec="none", pad=0.8))
     ax.grid(False)
-axs[-1].set_xlabel("$E$ (unidades de $\\hbar v/\\ell$),  $B$ = %g" % B0)
-axs[0].set_title("Espectro de $\\langle\\psi(0)|\\psi(t)\\rangle$ num disco de campo uniforme; "
-                 "linhas pontilhadas: níveis de Landau exatos", fontsize=9)
-fig.tight_layout()
+axs[-1].set_xlabel("$E$ (unidades de $\\hbar v/\\ell$)")
+fig.tight_layout(pad=0.3, h_pad=0.4)
 savefig(fig, "06a_niveis_landau.png")
 
 # =============================================================== (B) filtro de vale (1D, k_y conservado)
@@ -137,11 +139,6 @@ for mname, mats, col in models:
             vl = "K " if valley > 0 else "K'"
             print(f"(B) {mname:8s} vale {vl} phi={ang:+4.0f}  T_split={T:.4f}  T_TM(pacote)={Ttm:.4f}", flush=True)
         resB[f"{mname} {'K' if valley > 0 else 'Kp'}"] = rows
-
-# figuras (B) e (C) no tamanho real de uma coluna do paper (3,4 pol), com letras de 7 a 8 pt
-COLUNA = {"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-          "legend.fontsize": 7, "savefig.dpi": 600}
-plt.rcParams.update(COLUNA)
 
 fig, axs = plt.subplots(2, 1, figsize=(3.4, 3.1), sharex=True)
 phis = np.linspace(-80, 80, 321)

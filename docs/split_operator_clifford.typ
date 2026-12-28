@@ -495,16 +495,16 @@ $K$ e #fx(gj.C.Kp, d: 3) no vale $K'$.
 ) <fig:ll>
 
 #figure(
-  image("../figures/06b_filtro_vale.png", width: 92%),
+  image("../figures/06b_filtro_vale.png", width: 62%),
   caption: [Transmissão por uma faixa de campo pseudo-magnético ($Phi = #gj.B.Phi$, $W = #gj.B.W$) nos vales
   $K$ e $K'$. Linhas: matriz de transferência; símbolos: split-operator. Faixas sombreadas: ângulos em que só
   um vale atravessa.],
 ) <fig:vale>
 
 #figure(
-  image("../figures/06c_filtro_vale_2d.png", width: 85%),
+  image("../figures/06c_filtro_vale_2d.png", width: 62%),
   caption: [Grafeno, pacotes incidindo a 40° na faixa de strain (faixa clara): o vale $K$ é refletido e o
-  $K'$ atravessa.],
+  $K'$ atravessa. Quadros em $t = 180$.],
 ) <fig:vale2d>
 
 = Perspectivas

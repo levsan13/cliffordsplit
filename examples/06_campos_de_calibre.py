@@ -138,24 +138,31 @@ for mname, mats, col in models:
             print(f"(B) {mname:8s} vale {vl} phi={ang:+4.0f}  T_split={T:.4f}  T_TM(pacote)={Ttm:.4f}", flush=True)
         resB[f"{mname} {'K' if valley > 0 else 'Kp'}"] = rows
 
-fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.2), sharey=True)
+# figuras (B) e (C) no tamanho real de uma coluna do paper (3,4 pol), com letras de 7 a 8 pt
+COLUNA = {"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+          "legend.fontsize": 7, "savefig.dpi": 600}
+plt.rcParams.update(COLUNA)
+
+fig, axs = plt.subplots(2, 1, figsize=(3.4, 3.1), sharex=True)
 phis = np.linspace(-80, 80, 321)
 for ax, (mname, mats, col) in zip(axs, models):
     for valley, ls, mk, lab in [(+1, "-", "o", "K"), (-1, "--", "s", "K'")]:
+        cor = col if valley > 0 else C["ref"]
         Tc = [tm_strip(mats, valley, E0 * np.sin(np.deg2rad(p)), nslices=100) for p in phis]
-        ax.plot(phis, Tc, ls, color=col if valley > 0 else C["ref"], lw=1.3, label=f"vale {lab}: matriz de transferência")
         rows = resB[f"{mname} {'K' if valley > 0 else 'Kp'}"]
-        ax.plot([r["angulo"] for r in rows], [r["T_split"] for r in rows], mk, ms=4.5, mfc="none",
-                color=col if valley > 0 else C["ref"], label=f"vale {lab}: split-operator")
+        ax.plot(phis, Tc, ls, color=cor, lw=1.1)                                  # matriz de transferência
+        ax.plot([r["angulo"] for r in rows], [r["T_split"] for r in rows], mk, ms=3.5, mfc="none", mew=0.8,
+                color=cor)                                                        # split-operator
+        ax.plot([], [], ls, marker=mk, ms=3.5, mfc="none", mew=0.8, lw=1.1, color=cor, label=f"vale {lab}")
     lim = np.rad2deg(np.arcsin(1 - Phi / E0))
     ax.axvspan(lim, 90, color=col, alpha=0.08, lw=0)
     ax.axvspan(-90, -lim, color=C["ref"], alpha=0.06, lw=0)
     ax.set_xlim(-80, 80)
-    ax.set_xlabel("ângulo de incidência $\\varphi$ (graus)")
-    ax.set_title(f"{mname}: faixa pseudo-magnética, $\\Phi$ = {Phi:g}")
-axs[0].set_ylabel("transmissão")
-axs[0].legend(frameon=False, fontsize=7, loc="lower center")
-fig.tight_layout()
+    ax.set_title(mname, pad=3)
+    ax.set_ylabel("transmissão")
+    ax.legend(frameon=False, loc="center")
+axs[-1].set_xlabel("ângulo de incidência $\\varphi$ (graus)")
+fig.tight_layout(pad=0.3)
 savefig(fig, "06b_filtro_vale.png")
 
 # =============================================================== (C) instantâneo 2D (grafeno)
@@ -177,16 +184,16 @@ for valley in (+1, -1):
     resC["K" if valley > 0 else "Kp"] = probability_in(grid2, psi, X2 > x2)
     print(f"(C) vale {'K ' if valley > 0 else 'Kp'}: T = {resC['K' if valley > 0 else 'Kp']:.3f}", flush=True)
 
-fig, axs = plt.subplots(1, 2, figsize=(8.0, 3.8), sharey=True)
+fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.95), sharey=True)
 for ax, valley, lab in [(axs[0], +1, "K"), (axs[1], -1, "K'")]:
     ax.imshow(frames[valley].T, origin="lower", extent=grid2.extent, cmap="magma", aspect="equal")
     ax.axvspan(x1, x2, color="white", alpha=0.18, lw=0)
     ax.set_xlim(-130, 130); ax.set_ylim(-128, 128); ax.grid(False)
-    ax.set_title(f"vale {lab}, t = 180: T = {resC['K' if valley > 0 else 'Kp']:.2f}")
-    ax.set_xlabel("$x$")
-axs[0].set_ylabel("$y$")
-fig.suptitle("Grafeno, incidência 40°: faixa de campo pseudo-magnético (strain) filtra o vale", fontsize=9.5)
-fig.tight_layout()
+    ax.set_xticks([-100, 0, 100]); ax.set_yticks([-100, 0, 100])
+    ax.set_title(f"vale {lab}: T = {resC['K' if valley > 0 else 'Kp']:.2f}", pad=3)
+    ax.set_xlabel("$x$", labelpad=1)
+axs[0].set_ylabel("$y$", labelpad=0)
+fig.tight_layout(pad=0.3)
 savefig(fig, "06c_filtro_vale_2d.png")
 
 save_json(dict(A=dict(B=B0, casos=resA), B=dict(Bs=Bs, W=x2 - x1, Phi=Phi, E=E0, resultados=resB), C=resC),

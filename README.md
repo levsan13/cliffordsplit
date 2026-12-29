@@ -1,6 +1,5 @@
 # cliffordsplit: generalized split-operator method for Dirac-Weyl materials with arbitrary pseudospin
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24691641.svg)](https://doi.org/10.5281/zenodo.24691641)
 [![tests](https://github.com/levsan13/cliffordsplit/actions/workflows/tests.yml/badge.svg)](https://github.com/levsan13/cliffordsplit/actions/workflows/tests.yml)
 
 Author: S. L. N. dos Santos, Departamento de Física, Universidade Federal do Ceará (UFC), Campus do Pici,
@@ -38,8 +37,10 @@ cliffordsplit/          package
   observables.py        norm, position, <M>, band populations
   gauge.py              gauge fields: magnetic disk, Landau stripe, minimal coupling (real/strain), exact Landau levels
   transfer.py           transfer matrix for arbitrary pseudospin (boundary condition: S_x psi continuous)
-tests/                  38 tests (algebras, propagators vs expm, second order, A(t) vs RK4, gauge fields,
-                        transfer matrix, and the physical claims of the paper)
+  backend.py            array backend: NumPy (CPU) or, optionally, CuPy (GPU), chosen with Grid(..., backend="cupy")
+tests/                  60 tests (algebras, propagators vs expm, second order, A(t) vs RK4, gauge fields,
+                        transfer matrix, the physical claims of the paper, and the NumPy/CuPy backend)
+bench/                  time per split-operator step (CPU baseline in results/bench_cpu.json)
 examples/               00..07: quick start, validation/cost, Zitterbewegung, Klein 1D/2D, convergence, pulse,
                         gauge fields (Landau levels, valley filter), Klein with the transfer matrix
 figures/  results/      example outputs (PNG, JSON); figures/en and results/en: English versions used in the paper
@@ -126,18 +127,17 @@ and the numbers in `results/`, and it points to this repository and to its Zenod
 
 ## How to cite
 
-The code is archived at Zenodo. The concept DOI
-[10.5281/zenodo.24691641](https://doi.org/10.5281/zenodo.24691641) always resolves to the latest version, and
-version 0.1.0 has the DOI [10.5281/zenodo.24691642](https://doi.org/10.5281/zenodo.24691642).
+The code is archived at Zenodo. The current DOI is in this section of the
+[README on GitHub](https://github.com/levsan13/cliffordsplit#how-to-cite).
 
 ```bibtex
 @software{cliffordsplit,
   author    = {dos Santos, S. L. N.},
   title     = {cliffordsplit: closed-form split-operator propagators for Dirac-Weyl materials with arbitrary pseudospin},
   year      = {2026},
+  version   = {0.1.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24691641},
-  url       = {https://doi.org/10.5281/zenodo.24691641}
+  url       = {https://github.com/levsan13/cliffordsplit}
 }
 ```
 

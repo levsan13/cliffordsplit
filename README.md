@@ -1,5 +1,6 @@
 # cliffordsplit: generalized split-operator method for Dirac-Weyl materials with arbitrary pseudospin
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24691641.svg)](https://doi.org/10.5281/zenodo.24691641)
 [![tests](https://github.com/levsan13/cliffordsplit/actions/workflows/tests.yml/badge.svg)](https://github.com/levsan13/cliffordsplit/actions/workflows/tests.yml)
 
 Author: S. L. N. dos Santos, Departamento de Física, Universidade Federal do Ceará (UFC), Campus do Pici,
@@ -51,7 +52,18 @@ docs/                   theory notes in Portuguese (Typst -> PDF)
 Third-party bibliography PDFs in the root folder and in `paper prioritarios/` are kept out of the repository
 (`.gitignore`) for copyright reasons.
 
+## Installation
+
+```
+pip install https://github.com/levsan13/cliffordsplit/releases/download/v0.1.0/cliffordsplit-0.1.0-py3-none-any.whl
+```
+
+It requires Python 3.10 or later, and pip installs NumPy with it. To run on a GPU, install
+[CuPy](https://cupy.dev) too (`cupy-cuda12x` or `cupy-cuda13x`, depending on the CUDA version).
+
 ## Usage
+
+To run the tests and the examples, clone the repository and install it from the source:
 
 ```powershell
 python -m venv .venv
@@ -127,17 +139,18 @@ and the numbers in `results/`, and it points to this repository and to its Zenod
 
 ## How to cite
 
-The code is archived at Zenodo. The current DOI is in this section of the
-[README on GitHub](https://github.com/levsan13/cliffordsplit#how-to-cite).
+The code is archived at Zenodo. The concept DOI
+[10.5281/zenodo.24691641](https://doi.org/10.5281/zenodo.24691641) always resolves to the latest version, and
+version 0.1.0 has the DOI [10.5281/zenodo.25766688](https://doi.org/10.5281/zenodo.25766688).
 
 ```bibtex
 @software{cliffordsplit,
   author    = {dos Santos, S. L. N.},
   title     = {cliffordsplit: closed-form split-operator propagators for Dirac-Weyl materials with arbitrary pseudospin},
   year      = {2026},
-  version   = {0.1.0},
   publisher = {Zenodo},
-  url       = {https://github.com/levsan13/cliffordsplit}
+  doi       = {10.5281/zenodo.24691641},
+  url       = {https://doi.org/10.5281/zenodo.24691641}
 }
 ```
 

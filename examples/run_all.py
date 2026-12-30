@@ -18,6 +18,7 @@ SCRIPTS = [
     "01_validacao_propagadores.py",
     "02_zitterbewegung.py",
     "03_klein_1d.py",
+    "03_klein_borda.py",                  # usa results/03_klein_1d.json
     "03_klein_2d.py",
     "04_convergencia_split.py",
     "05_campo_dependente_tempo.py",

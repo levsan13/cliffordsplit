@@ -6,10 +6,11 @@ Condição de contorno: S_x psi contínuo (spin semi-inteiro: psi inteiro; spin 
 alpha-T3: só a imagem de S_x). Modos por um problema de autovalores reduzido
 (cliffordsplit/transfer.py).
 
-(A) T(phi) em E = V0/2: matriz de transferência (onda plana e média sobre o pacote) x split-operator.
-(B) Mapas T(phi, E/V0) para grafeno, alpha-T3 (0.5), dice e spin-3/2.
+(gama é o ângulo de incidência; phi fica para o parâmetro do alpha-T3, tan(phi) = alpha.)
+(A) T(gama) em E = V0/2: matriz de transferência (onda plana e média sobre o pacote) x split-operator.
+(B) Mapas T(gama, E/V0) para grafeno, alpha-T3 (0.5), dice e spin-3/2.
 (C) spin-3/2: transmissão/reflexão resolvida por canal (rápido |m| = 3/2, lento |m| = 1/2).
-(D) Dependência com a largura D em phi = 30 graus.
+(D) Dependência com a largura D em gama = 30 graus.
 """
 import json
 import os
@@ -69,7 +70,7 @@ for name, (mats, v, col) in models.items():
     ax.plot([r["angulo"] for r in rows], [r["T"] for r in rows], "o", ms=3.5, mfc="none", mew=0.8, color=col)   # 03_klein_1d
     print(f"(A) {name:22s} max |T_split - T_TM(pacote)| = {max(dev):.1e}")
 ax.plot([], [], "o", ms=3.5, mfc="none", mew=0.8, color=C["ref"], label="split-operator")
-ax.set_xlabel("ângulo de incidência $\\varphi$ (graus)")
+ax.set_xlabel("ângulo de incidência $\\gamma$ (graus)")
 ax.set_ylabel("$T$")
 ax.set_ylim(0, 1.05)
 ax.legend(loc="lower left", labelspacing=0.3)
@@ -98,7 +99,7 @@ for ax, (name, Tm) in zip(axs.ravel(), maps.items()):
     ax.set_yticks([0.5, 1.0, 1.5])
     ax.grid(False)
 for ax in axs[1]:
-    ax.set_xlabel("$\\varphi$ (graus)")
+    ax.set_xlabel("$\\gamma$ (graus)")
 for ax in axs[:, 0]:
     ax.set_ylabel("$E/V_0$")
 fig.colorbar(im, ax=axs, shrink=0.9, aspect=25, label="$T$")
@@ -130,14 +131,14 @@ ax.plot(angC, chan["T_rapido"], color=C["s32"], label="$T$ banda rápida")
 ax.plot(angC, chan["T_lento"], "--", color=C["s32"], label="$T$ banda lenta")
 ax.plot(angC, chan["R_rapido"], color=C["grey"], label="$R$ banda rápida")
 ax.plot(angC, chan["R_lento"], "--", color=C["grey"], label="$R$ banda lenta")
-ax.set_xlabel("$\\varphi$ (graus)")
+ax.set_xlabel("$\\gamma$ (graus)")
 ax.set_ylabel("probabilidade")
 ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 ax = axs[1]
 for name, (mats, v, col) in models.items():
     ax.plot(Ds, resD[name], color=col, label=rotulo(name))
 ax.set_xlabel("largura $D$")
-ax.set_ylabel("$T$ ($\\varphi$ = 30°, $E=V_0/2$)")
+ax.set_ylabel("$T$ ($\\gamma$ = 30°, $E=V_0/2$)")
 ax.set_ylim(0, 1.05)
 ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 savefig(fig, "07c_spin32_canais.png")

@@ -22,10 +22,12 @@
 #let bra(x) = $lr(chevron.l #x|)$
 #let sinc = $op("sinc")$
 #let tr = $op("tr")$
-#let sci(x, d: 1) = {
+// com up: true arredonda para cima; use nas frases que dão um limite ("no máximo", "abaixo de")
+#let sci(x, d: 1, up: false) = {
   if x == 0 { $0$ } else {
     let e = calc.floor(calc.log(calc.abs(x), base: 10))
-    let m = calc.round(x / calc.pow(10.0, e), digits: d)
+    let m = x / calc.pow(10.0, e)
+    m = if up { calc.ceil(m * calc.pow(10, d) - 1e-9) / calc.pow(10, d) } else { calc.round(m, digits: d) }
     if calc.abs(m) >= 10 { m = m / 10; e = e + 1 }
     $#m times 10^(#e)$
   }
@@ -37,6 +39,7 @@
 #let zb = json("../results/02_zitterbewegung.json")
 #let kl = json("../results/03_klein_1d.json")
 #let k2 = json("../results/03_klein_2d.json")
+#let kb = json("../results/03_klein_borda.json")
 #let cv = json("../results/04_convergencia.json")
 #let td = json("../results/05_campo_dependente_tempo.json")
 #let gj = json("../results/06_campos_de_calibre.json")
@@ -100,7 +103,7 @@ A pergunta deste projeto é: *o que generaliza a @eq:euler para pseudospin 1, 3/
 Se ${S_a, S_b} = 2 delta_(a b) I$, então
 $(vS dot.op vw)^2 = 1/2 sum_(a b) w_a w_b {S_a, S_b} = |vw|^2 I$, e a série de $exp$ separa-se em potências
 pares ($prop I$) e ímpares ($prop vS dot.op vw$), dando a @eq:euler. Geometricamente, na álgebra do espaço
-físico $"Cl"_(3,0)$ o operador $i nh dot.op bold(sigma)$ é o dual de um bivetor unitário $B$ com $B^2 = -1$, e
+físico $"Cl"_(3,0)$ o operador $B = i nh dot.op bold(sigma)$ é um bivetor unitário (o dual do vetor $nh$), com $B^2 = -1$, e
 $U = exp(-B theta)$ é um _rotor_: o passo de tempo gira o pseudospin de $2 theta$ em torno de $vw(vk)$
 @vaz2016 @dargys2013 @vrbik1994 @wheeler2003.
 
@@ -161,16 +164,16 @@ $
 $ <eq:dkp>
 que implica a identidade cúbica. As matrizes de spin 1 a satisfazem. Na base cartesiana
 $(S_i)_(j k) = -i epsilon_(i j k)$ vale $(S_i S_j)_(a b) = delta_(i j) delta_(a b) - delta_(i b) delta_(j a)$, e daí
-segue a @eq:dkp diretamente. O Hamiltoniano linearizado da rede de Lieb também a satisfaz. O modelo
+segue a @eq:dkp diretamente. O Hamiltoniano linearizado da rede de Lieb @shen2010 também a satisfaz. O modelo
 $alpha$-T#sub[3] @raoux2014 é o contraexemplo instrutivo. Para $0 < alpha < 1$, as matrizes
-$S_x (alpha), S_y (alpha)$ *não* fecham SU(2) e *não* satisfazem DKP (resíduo $approx 1.07$ em $alpha = 0.5$),
-mas satisfazem a identidade cúbica simetrizada até $10^(-15)$. A estrutura mínima que garante uma forma
+$S_x (alpha), S_y (alpha)$ *não* fecham SU(2) e *não* satisfazem DKP (com $tan phi = alpha$, o maior elemento do
+resíduo é $2 cos phi cos 2 phi$, ou seja, $1.07$ em $alpha = 0.5$), mas satisfazem a identidade cúbica simetrizada até $10^(-15)$. A estrutura mínima que garante uma forma
 fechada é, portanto, a identidade polinomial @eq:poly, e não a álgebra de Lie nem a DKP completa.
 
 *Observação sobre "álgebras de Clifford de formas cúbicas".* A literatura matemática (p.ex. @wang2019) define
 a álgebra de Clifford de uma forma $f$ de grau $m$ por $(sum_i a_i x_i)^m = f(a)$, com lado direito escalar.
-Para matrizes Hermitianas e $m >= 3$ isso força todos os autovalores a serem iguais, ou seja, nada de
-interessante. A versão Hermitiana fisicamente relevante mantém potências inferiores, como
+Para matrizes Hermitianas e $m >= 3$ isso força todos os autovalores a terem o mesmo módulo, o que leva de volta a
+$X^2 prop I$. A versão Hermitiana fisicamente relevante mantém potências inferiores, como
 $(vS dot.op vw)^3 = |vw|^2 (vS dot.op vw)$: o espectro é ${0, plus.minus |vw|}$ e a banda plana aparece
 naturalmente.
 
@@ -242,7 +245,7 @@ $ <eq:biq>
 $
   A[x_1, x_2] = (A(x_1) - A(x_2)) / (x_1 - x_2) = -tau^2/2 sinc(tau (E_1 + E_2)/2) sinc(tau (E_1 - E_2)/2),
 $
-onde $A[x_1, x_2]$ é a diferença dividida, escrita de forma estável. Em geral, pelo teorema de
+onde $A[x_1, x_2]$ é a diferença dividida, escrita de forma estável com $sinc x = sin x \/ x$. Em geral, pelo teorema de
 Cayley–Hamilton, $U$ é sempre um polinômio de grau $<= N - 1$ em $H$, com coeficientes dados por diferenças
 divididas de $e^(-i tau lambda)$ nos autovalores. A forma fechada existe sempre que os autovalores são
 conhecidos analiticamente; caso contrário, a diagonalização em lote é a referência. Para $H$ estático ela
@@ -276,7 +279,8 @@ qualquer $Delta t$; (c) com potencial o erro global é $cal(O)(Delta t^2)$.
     )
   },
   caption: [Precisão e custo para montar $U(vk)$ numa grade $#val.grade.at(0) times #val.grade.at(1)$ com
-  $Delta t = #val.dt$ (`examples/01_validacao_propagadores.py`). O ganho importa sobretudo quando $U$ precisa
+  $Delta t = #val.dt$, com NumPy, uma thread e processador #val.maquina.cpu.replace(regex("^\d+th Gen |\((?:R|TM)\)"), "")
+  (`examples/01_validacao_propagadores.py`). O ganho importa sobretudo quando $U$ precisa
   ser recalculado a cada passo (campos dependentes do tempo, @sec:pulso).],
 ) <tab:custo>
 
@@ -295,21 +299,22 @@ qualquer $Delta t$; (c) com potencial o erro global é $cal(O)(Delta t^2)$.
 Para $H = g v thin vS dot.op vk$ com $vS$ de spin $s$, a equação de Heisenberg dá
 $dot(vS) = g v thin vk times vS$: o valor esperado $chevron.l vS chevron.r_vk$ precessiona como um vetor
 clássico. Isso só é possível porque $vS$ fecha SU(2). Com velocidade $bold(v) = g v vS$ e um pacote com spinor
-coerente $ket(m = s)$, momento médio $k_0 hat(x)$ e amplitude $phi(vk)$:
+coerente $ket(S_z = s)$, momento médio $k_0 hat(x)$ e amplitude $phi(vk)$:
 $
   chevron.l y chevron.r (t) - y_0 = -s sum_vk |phi(vk)|^2 k_x / k^2 [1 - cos(g v k t)] .
 $ <eq:zb>
 A ZB tem *uma única frequência*, o espaçamento entre bandas vizinhas, e amplitude proporcional a $s$ (para o grafeno, $s = 1\/2$, isso recupera os resultados de @maksimova2008).
 Mais geralmente, $bold(v)$ é um operador vetorial: pelo teorema de Wigner–Eckart só há interferência entre
-bandas com $Delta m = plus.minus 1$, mesmo para spinores não coerentes. Para grafeno, $g = 2$ ($bold(sigma) = 2 vS$).
+bandas com $Delta m = plus.minus 1$, onde $m$ é o autovalor de $hat(vk) dot.op vS$, mesmo para spinores que não são
+estados coerentes. Para grafeno, $g = 2$ ($bold(sigma) = 2 vS$).
 
 #figure(
   image("../figures/02a_zb_spin_s.png", width: 66%),
   caption: [$chevron.l y chevron.r (t)$ para pseudospin 1/2, 1, 3/2 e 2, com pacote de largura $sigma = 8$, $k_0 = 2$
-  e spinor $ket(m = s)$ (linhas: split-operator; círculos: @eq:zb). Diferença máxima:
+  e spinor $ket(S_z = s)$ (linhas: split-operator; círculos: @eq:zb). Diferença máxima:
   #sci(calc.max(..zb.A.values().map(r => r.max_erro))). Partindo de
-  $ket(1\/2)$ ou de um spinor aleatório no spin 3/2, as amplitudes em $2k_0$ e $3k_0$ ficam abaixo de
-  #sci(calc.max(..zb.C.map(r => calc.max(calc.abs(r.A_2k), calc.abs(r.A_3k))))), contra $tilde 0.5$ em $k_0$.],
+  $ket(S_z = 1\/2)$ ou de um spinor aleatório no spin 3/2, as amplitudes em $2k_0$ e $3k_0$ ficam abaixo de
+  #sci(calc.max(..zb.C.map(r => calc.max(calc.abs(r.A_2k), calc.abs(r.A_3k)))), up: true), contra $tilde 0.5$ em $k_0$.],
 ) <fig:zb>
 
 *$alpha$-T#sub[3]: a assinatura da álgebra cúbica não-SU(2).* Para $k_0 hat(x)$ e spinor inicial
@@ -324,22 +329,24 @@ em $alpha = 1$*, onde a álgebra fecha SU(2).
 #figure(
   image("../figures/02b_zb_alpha_t3.png", width: 95%),
   caption: [Esquerda: $chevron.l v_y chevron.r (t)$ no $alpha$-T#sub[3] (linhas: split-operator; pontos:
-  @eq:at3). Direita: amplitudes ajustadas (símbolos) contra $sin^2 2phi$ e $cos^2 phi cos 2 phi$ (linhas). O desvio
-  ($lt.tilde 1.5%$) vem da largura finita do pacote.],
+  @eq:at3). Direita: amplitudes ajustadas (símbolos) contra $sin^2 2phi$ e $cos^2 phi cos 2 phi$ (linhas). Os desvios
+  (no máximo #(calc.ceil(1000 * calc.max(..zb.B.map(r => calc.max(calc.abs(r.A_k - r.pred_k), calc.abs(r.A_2k - r.pred_2k))))) / 1000))
+  vêm da largura finita do pacote.],
 ) <fig:at3>
 
 == Absorção de um pulso: a mesma regra de seleção <sec:pulso>
 
 Com acoplamento mínimo $vk -> vk + bold(A)(t)$ e $bold(A) = A_0 sin^2(pi t \/ T_p) sin(Omega t) hat(y)$,
 $U(vk, t)$ precisa ser recalculado a cada passo. É aqui que a forma fechada mais paga: na grade
-$128 times 128$, #fx(td.grade_2d.at("forma fechada (Sylvester)").por_passo_ms, d: 1) ms/passo, contra
+$128 times 128$ e com uma thread, #fx(td.grade_2d.at("forma fechada (Sylvester)").por_passo_ms, d: 1) ms/passo, contra
 #fx(td.grade_2d.at("diagonalização (eigh)").por_passo_ms, d: 1) ms/passo com diagonalização, e populações
 finais idênticas. A perturbação é linear em $vS$, e os elementos de matriz são os mesmos da ZB. Em
 $alpha = 1$ a transição $+ -> -$ em $Omega = 2 v k_0$ dá
 #sci(td.resultados.at("1.0").P_menos.at(td.Omega.position(o => calc.abs(o - 2.0) < 0.011)), d: 0)
 (proibida), contra #sci(td.resultados.at("0.5").P_menos.at(td.Omega.position(o => calc.abs(o - 2.0) < 0.011)), d: 2)
 em $alpha = 0.5$, de acordo com a 1ª ordem. Ressonâncias de dois fótons via banda plana ($+ -> 0 -> -$ em
-$Omega = v k_0$, $tilde 10^(-4)$) aparecem nos dois casos. Compare com @mojarro2020.
+$Omega = v k_0$, $tilde 10^(-4)$) aparecem nos dois casos. Compare com @mojarro2020. Para pseudospin geral, as
+transições entre bandas só ligam níveis vizinhos @dora2011.
 
 #figure(
   image("../figures/05_pulso_alpha_t3.png", width: 95%),
@@ -351,23 +358,32 @@ $Omega = v k_0$, $tilde 10^(-4)$) aparecem nos dois casos. Compare com @mojarro2
 == Tunelamento de Klein e super-Klein <sec:klein>
 
 Como a barreira $V_0 thin Theta(x) Theta(D - x)$ é uniforme em $y$, $k_y$ se conserva, e o problema se reduz a
-uma série de problemas 1D. Em $E = V_0 \/ 2$, o grafeno tem a transmissão angular conhecida
-@katsnelson2006, enquanto o pseudospin 1 (rede dice, @malcolm2016) tem *super-Klein*, $T = 1$ para qualquer ângulo @urban2011.
+uma série de problemas 1D, um para cada ângulo de incidência $gamma$. Em $E = V_0 \/ 2$, o grafeno tem a transmissão
+angular conhecida @katsnelson2006, enquanto o pseudospin 1 (rede dice, @malcolm2016) tem *super-Klein*, $T = 1$ para
+qualquer ângulo @shen2010 @urban2011.
 #let gexact = kl.resultados.at("grafeno (s=1/2)")
 #let dice = kl.resultados.at("dice (s=1)")
 Para o grafeno, o split-operator (extrapolado em $d x$) difere da matriz de transferência exata, calculada
-como média sobre o pacote, por no máximo #sci(calc.max(..gexact.map(r => calc.abs(r.T - r.T_exato_pacote)))).
+como média sobre o pacote, por no máximo #sci(calc.max(..gexact.map(r => calc.abs(r.T - r.T_exato_pacote))), up: true).
 Para o dice, $T >= #fx(calc.min(..dice.map(r => r.T)), d: 4)$ em todos os ângulos; o desvio de 1 vem da
-largura em energia do pacote.
+largura em energia do pacote. A curva do $alpha$-T#sub[3] com $alpha = 0.5$ fica entre a do grafeno e a do dice em todos os
+ângulos, de acordo com @illes2017.
 #let rsw = kl.resultados.at("spin-3/2 (RSW)")
 O Weyl linear de spin 3/2 *não* tem super-Klein: $T = #fx(rsw.at(3).T, d: 3)$ em 30° e
-$T = #fx(rsw.at(7).T, d: 3)$ em 70°. Parte da onda transmitida sai na banda lenta (@fig:klein2d). A
+$T = #fx(rsw.at(7).T, d: 3)$ em 70° (médias sobre o pacote). Parte da onda transmitida sai na banda lenta (@fig:klein2d). A
 @sec:tm confirma esse resultado com uma matriz de transferência exata e explica sua origem.
 
+#let borda(k) = kb.resultados.at(k).filter(r => calc.abs(r.angulo - 30) < 1e-6).first()
+#let bd = borda("dice (s=1)")
+#let bg = borda("grafeno (s=1/2)")
 *Lição numérica (e física) da banda plana.* A banda plana local fica em $E = V(bold(r))$. Se algum ponto da
-grade tem $V = E$, como no truque de "meio peso" $V_0 \/ 2$ na borda da barreira, ele vira uma impureza
-ressonante que aprisiona cerca de 8% do pacote e destrói o super-Klein. No grafeno, sem banda plana, esse
-mesmo truque é inofensivo. A solução é uma grade deslocada, com as interfaces entre pontos. Em barreiras
+grade tem $V = E$, como no truque de "meio peso" $V_0 \/ 2$ na borda da barreira, ele age como uma camada de
+espessura $d x$ com a banda plana na energia do pacote, uma impureza ressonante. A 30° e com $d x = #kb.dx$, isso
+derruba a transmissão do dice de 1 para #fx(bd.T_meio_peso, d: 2), e #calc.round(100 * bd.preso)% da probabilidade ainda está
+presa na barreira no fim da simulação. Pela matriz de transferência com as duas camadas, o valor depois de um
+tempo longo é #fx(bd.T_tm_meio_peso, d: 2). No grafeno, sem banda plana, o mesmo truque só muda $T$ de
+#fx(bg.T_deslocada, d: 3) para #fx(bg.T_meio_peso, d: 3) (`examples/03_klein_borda.py`). A solução é uma grade
+deslocada, com as interfaces entre pontos. Em barreiras
 suaves, onde $V(x)$ passa continuamente por $E$, o acoplamento à banda plana é físico e deve ser levado em
 conta.
 
@@ -396,6 +412,8 @@ $H psi = E psi$ através de um degrau, o lado direito é limitado, logo
 $
   S_x psi quad "é contínuo".
 $ <eq:bc>
+Esta é a forma compacta das condições de contorno deduzidas do mesmo modo para a rede dice @urban2011 e para
+pseudospin geral @lan2011 @dora2011. Aqui ela vale para qualquer conjunto de geradores, inclusive o $alpha$-T#sub[3].
 Para spin semi-inteiro $S_x$ é inversível e o spinor inteiro é contínuo. Para spin inteiro, $alpha$-T#sub[3] e
 Lieb, $S_x$ tem núcleo: só a projeção na imagem de $S_x$ é contínua (no dice, $psi_B$ e $psi_A + psi_C$), e as
 componentes no núcleo são fixadas algebricamente. Na base em que $S_x = U "diag"(s) U^dagger$, separando
@@ -412,11 +430,11 @@ modos são classificados como "para a direita" (propagantes com $J > 0$ ou evane
 Para estabilidade, cada modo evanescente é referenciado na borda da camada onde é menor. O módulo
 `transfer.py` faz isso para qualquer conjunto de geradores e qualquer número de camadas.
 
-*Validação.* (i) No grafeno, reproduz a solução $2 times 2$ explícita até $10^(-10)$, e $T + R = 1$ até
-$10^(-10)$ em todos os casos testados. (ii) No dice, $T = 1$ em $E = V_0 \/ 2$ para qualquer ângulo e
-largura (até $10^(-12)$): o super-Klein @urban2011 sai diretamente da @eq:bc. (iii) Contra o split-operator
+*Validação.* (i) No grafeno, reproduz a solução $2 times 2$ explícita, e $T + R = 1$ em todos os casos testados, os dois
+até $10^(-12)$. (ii) No dice, $T = 1$ em $E = V_0 \/ 2$ para qualquer ângulo e
+largura (até $10^(-12)$): o super-Klein @shen2010 @urban2011 sai diretamente da @eq:bc. (iii) Contra o split-operator
 (com média sobre o pacote), o desvio máximo é
-#tmj.A.pairs().map(((k, r)) => [#k: #sci(r.desvio_max)]).join([; ]).
+#tmj.A.pairs().map(((k, r)) => [#k: #sci(r.desvio_max, up: true)]).join([; ]).
 Os dois métodos são independentes: um integra a equação dependente do tempo numa grade, o outro resolve o
 problema estacionário com a condição de contorno @eq:bc.
 
@@ -424,11 +442,14 @@ problema estacionário com a condição de contorno @eq:bc.
 #let s32D = tmj.D.at("spin-3/2 (RSW)")
 *Por que o spin 3/2 não tem super-Klein.* Com dois canais por energia, a onda incidente na banda rápida
 ($|m| = 3\/2$) também é convertida, em cada interface, no canal lento ($|m| = 1\/2$, com $|k|$ três vezes
-maior). Em $E = V_0 \/ 2$ e 30°, a barreira transmite #fx(tmj.C.T_rapido.at(i30), d: 3) pela banda rápida e
+maior). Para uma onda plana com $E = V_0 \/ 2$ a 30°, a barreira transmite #fx(tmj.C.T_rapido.at(i30), d: 3) pela banda rápida e
 #fx(tmj.C.T_lento.at(i30), d: 3) pela banda lenta, e reflete #fx(tmj.C.R_rapido.at(i30) + tmj.C.R_lento.at(i30), d: 3)
-(@fig:canais). As fases $q_"rápido" D$ e $q_"lento" D$ são incomensuráveis, então $T(D)$ oscila de forma quase
+(@fig:canais). A banda lenta leva, então,
+#calc.round(100 * tmj.C.T_lento.at(i30) / (tmj.C.T_rapido.at(i30) + tmj.C.T_lento.at(i30)))% do fluxo transmitido. Essa parcela é
+nula na incidência normal e muda bastante com o ângulo e com a largura. A transmissão resolvida por banda já
+aparece em @lan2011, com incidência na banda lenta. As fases $q_"rápido" D$ e $q_"lento" D$ são incomensuráveis, então $T(D)$ oscila de forma quase
 periódica entre #fx(calc.min(..s32D), d: 3) e 1, enquanto no dice $T(D) = 1$ exatamente. A conversão para a
-banda lenta é a componente lenta vista na @fig:klein2d. Os mapas $T(phi, E)$ da @fig:mapas mostram que a
+banda lenta é a componente lenta vista na @fig:klein2d. Os mapas $T(gamma, E)$ da @fig:mapas mostram que a
 linha $E = V_0 \/ 2$ é especial só para o pseudospin 1.
 
 #figure(
@@ -439,7 +460,7 @@ linha $E = V_0 \/ 2$ é especial só para o pseudospin 1.
 
 #figure(
   image("../figures/07b_mapas_transmissao.png", width: 66%),
-  caption: [$T(phi, E\/V_0)$ para uma barreira retangular ($V_0 = 2$, $D = 8$). Tracejado: $E = V_0\/2$. A faixa branca em $E = V_0$ é a
+  caption: [$T(gamma, E\/V_0)$ para uma barreira retangular ($V_0 = 2$, $D = 8$). Tracejado: $E = V_0\/2$. A faixa branca em $E = V_0$ é a
   energia da banda plana no interior da barreira (singular para spin inteiro e excluída dos quatro mapas).],
 ) <fig:mapas>
 
@@ -474,18 +495,18 @@ no espaço de Fock). Para spin $s$ qualquer, $H = v sqrt(e B \/ 2) (S_+ a + S_- 
 $a^dagger a + S_z$ e se fatora em blocos de dimensão $<= 2s + 1$; a função `landau_levels` faz isso
 numericamente. A @fig:ll mostra o espectro da autocorrelação $chevron.l psi(0)|psi(t) chevron.r$ de um pacote
 dentro do disco magnético: os picos caem sobre os níveis exatos nos quatro materiais, com desvio máximo
-#sci(calc.max(..gj.A.casos.values().map(r => r.desvio_max))), compatível com a resolução espectral
+#sci(calc.max(..gj.A.casos.values().map(r => r.desvio_max)), up: true), compatível com a resolução espectral
 $2 pi \/ T approx 0.016$.
 
 #let gB = gj.B.resultados.values().flatten()
 *Filtro de vale por strain.* Uma faixa de largura $W$ com campo pseudo-magnético $B_s$ desloca o momento
 transversal cinético de $xi Phi$ ($Phi = B_s W$) entre a entrada e a saída. Como $k_y$ se conserva, a onda só
-atravessa se $|E sin phi \/ v + xi Phi| <= E \/ v$. Para $Phi = E \/ (2v)$, o vale $K$ é refletido para
-$phi > 30°$ e o $K'$ para $phi < -30°$. Com campo magnético *real* ($bold(A)$ igual nos dois vales) não há
+atravessa se $|E sin gamma \/ v + xi Phi| <= E \/ v$. Para $Phi = E \/ (2v)$, o vale $K$ é refletido para
+$gamma > 30°$ e o $K'$ para $gamma < -30°$. Com campo magnético *real* ($bold(A)$ igual nos dois vales) não há
 contraste de vale. Na @fig:vale, o split-operator 1D e a matriz de transferência (faixa fatiada em 100
 camadas, @sec:tm) diferem no máximo por
-#sci(calc.max(..gB.filter(r => calc.abs(calc.abs(r.angulo) - 30) > 1).map(r => calc.abs(r.T_split - r.T_tm_pacote))))
-longe do limiar cinemático. No limiar ($phi = plus.minus 30°$) a diferença chega a
+#sci(calc.max(..gB.filter(r => calc.abs(calc.abs(r.angulo) - 30) > 1).map(r => calc.abs(r.T_split - r.T_tm_pacote))), up: true)
+longe do limiar cinemático. No limiar ($gamma = plus.minus 30°$) a diferença chega a
 #sci(calc.max(..gB.map(r => calc.abs(r.T_split - r.T_tm_pacote)))), porque as componentes quase rasantes convergem
 devagar numa simulação de tempo finito.
 A @fig:vale2d mostra o mesmo efeito num pacote 2D: a 40°, a fração transmitida é #fx(gj.C.K, d: 3) no vale

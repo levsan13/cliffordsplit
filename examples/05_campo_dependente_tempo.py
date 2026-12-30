@@ -13,9 +13,14 @@ Para 0 < alpha < 1 a álgebra é apenas cúbica e + -> - aparece com
 |<-|S_y|+>|^2 = cos^2(2 phi), enquanto |<0|S_y|+>|^2 = sin^2(2 phi)/2.
 (Mesmos elementos de matriz que controlam as frequências da Zitterbewegung.)
 """
+import os
+
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_var] = "1"          # tempos medidos com uma thread; precisa vir antes do numpy
+
 import numpy as np
 
-from _common import plt, savefig, save_json, Timer, C, PAGINA, PAPER
+from _common import plt, savefig, save_json, Timer, C, PAGINA, PAPER, maquina
 import cliffordsplit as cs
 from cliffordsplit.observables import band_populations
 
@@ -101,4 +106,4 @@ for label, make in [("forma fechada (Sylvester)", lambda a: cs.IsospectralPropag
 
 save_json(dict(A0=A0, Tp=Tp, dt=dt, k0=k0, Omega=Omegas.tolist(),
                resultados={str(a): {k: np.asarray(v).tolist() for k, v in r.items()} for a, r in res.items()},
-               grade_2d=timing), "05_campo_dependente_tempo.json")
+               grade_2d=timing, maquina=maquina()), "05_campo_dependente_tempo.json")

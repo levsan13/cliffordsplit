@@ -1073,8 +1073,8 @@
   },
   "grade_2d": {
     "forma fechada (Sylvester)": {
-      "segundos": 15.074142700002994,
-      "por_passo_ms": 9.421339187501871,
+      "segundos": 13.844362899999396,
+      "por_passo_ms": 8.652726812499623,
       "populacoes": [
         0.2666595476347339,
         0.4757587229962101,
@@ -1082,13 +1082,19 @@
       ]
     },
     "diagonalização (eigh)": {
-      "segundos": 44.99744489998557,
-      "por_passo_ms": 28.12340306249098,
+      "segundos": 39.65412760000072,
+      "por_passo_ms": 24.78382975000045,
       "populacoes": [
         0.26665954763473804,
         0.47575872299625277,
         0.2575817293690092
       ]
     }
+  },
+  "maquina": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "threads": 1
   }
 }

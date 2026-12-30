@@ -56,10 +56,11 @@ malcolm2016:
 
 mojarro2020:
   type: article
-  title: Electron transitions for Dirac Hamiltonians with flat bands under electromagnetic radiation and its application to the α-T₃ graphene model
+  title: "Electron transitions for Dirac Hamiltonians with flat bands under electromagnetic radiation: Application to the α-T₃ graphene model"
   author: ["Mojarro, M. A.", "Ibarra-Sierra, V. G.", "Sandoval-Santana, J. C.", "Carrillo-Bastos, R.", "Naumis, G. G."]
   date: 2020
-  parent: {type: periodical, title: "preprint arXiv:2001.11661"}
+  page-range: "165305"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 101}
 
 urban2011:
   type: article
@@ -68,6 +69,22 @@ urban2011:
   date: 2011
   page-range: "115136"
   parent: {type: periodical, title: Phys. Rev. B, volume: 84}
+
+shen2010:
+  type: article
+  title: Single Dirac cone with a flat band touching on line-centered-square optical lattices
+  author: ["Shen, R.", "Shao, L. B.", "Wang, B.", "Xing, D. Y."]
+  date: 2010
+  page-range: "041410"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 81}
+
+illes2017:
+  type: article
+  title: Klein tunneling in the α-T₃ model
+  author: ["Illes, E.", "Nicol, E. J."]
+  date: 2017
+  page-range: "235432"
+  parent: {type: periodical, title: Phys. Rev. B, volume: 95}
 
 dora2011:
   type: article
@@ -145,8 +162,9 @@ wang2019:
   type: article
   title: A note on generic Clifford algebras of binary cubic forms
   author: ["Wang, L.", "Wang, X."]
-  date: 2019
-  parent: {type: periodical, title: "preprint arXiv:1908.01430"}
+  date: 2020
+  page-range: "1797"
+  parent: {type: periodical, title: Algebr. Represent. Theory, volume: 23}
 
 vaz2016:
   type: article

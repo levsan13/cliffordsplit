@@ -49,6 +49,16 @@ class TestAlgebraClaims(unittest.TestCase):
         self.assertTrue(np.allclose(ER, cubic))
         self.assertTrue(np.allclose(cubic, expm_h(X, th)))
 
+    def test_alpha_t3_is_cubic_but_not_dkp(self):
+        """alpha-T3: a identidade cúbica simetrizada vale para todo alpha, mas a relação DKP não. O maior elemento
+        do resíduo é 2 cos(phi) cos(2 phi): 1.07 em alpha = 0.5 e zero em alpha = 1 (dice)."""
+        for a in [0.1, 0.5, 0.8, 1.0]:
+            phi = np.arctan(a)
+            M = cs.alpha_t3_matrices(a)
+            self.assertLess(cs.polynomial_identity_residual(M, [-1, 0, 1]), 1e-12)
+            self.assertAlmostEqual(cs.dkp_residual(M), 2 * np.cos(phi) * np.cos(2 * phi), places=12)
+        self.assertAlmostEqual(cs.dkp_residual(cs.alpha_t3_matrices(0.5)), 1.07, places=2)
+
     def test_biased_bilayer_spectrum_is_symmetric(self):
         from cliffordsplit import materials as mat
         g = cs.Grid((8, 8), 0.4)
@@ -138,7 +148,20 @@ class TestTransportClaims(unittest.TestCase):
         self.assertAlmostEqual(k_slow / k_fast, 3.0, places=9)
         frac_slow = d["T_modos"][order[1]] / T
         self.assertTrue(0.4 < frac_slow < 0.55, frac_slow)
-        self.assertAlmostEqual(T + R, 1.0, places=9)
+        self.assertLess(abs(T + R - 1), 1e-12)
+
+    def test_edge_layer_at_flat_band_energy(self):
+        """Borda em "meio peso" = camada de espessura dx com V = E. A 30 graus ela bloqueia o dice, que tem a banda
+        plana nessa energia, e quase não muda o grafeno (examples/03_klein_borda.py)."""
+        ky, dx, D = np.sin(np.deg2rad(30)), 0.2, 8.0
+        E = 1.0 + 1e-6                                  # em E = V0/2 exato a camada é singular
+        out = Region(0, ky)
+        edges = [Region(1.0, ky, dx), Region(2.0, ky, D - dx), Region(1.0, ky, dx)]
+        T0, T1 = [[transmission(m, E, ky, out, lay, out)[0] for m in (cs.alpha_t3_matrices(1.0), cs.pauli()[:2])]
+                  for lay in ([Region(2.0, ky, D)], edges)]
+        self.assertGreater(T0[0], 1 - 1e-9)
+        self.assertLess(T1[0], 1e-6)
+        self.assertLess(abs(T1[1] - T0[1]), 0.02)
 
 
 if __name__ == "__main__":

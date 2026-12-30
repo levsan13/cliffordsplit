@@ -116,6 +116,23 @@ def save_json(obj, name):
     print("dados:", os.path.relpath(path, ROOT))
 
 
+def maquina():
+    """Processador, versões e número de threads, gravados junto das medidas de tempo."""
+    import platform
+
+    import numpy
+    cpu = platform.processor()
+    if sys.platform == "win32":
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+            cpu = winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
+    elif os.path.exists("/proc/cpuinfo"):
+        with open("/proc/cpuinfo", encoding="utf-8") as f:
+            cpu = next((ln.split(":", 1)[1].strip() for ln in f if ln.startswith("model name")), cpu)
+    return dict(cpu=cpu, python=platform.python_version(), numpy=numpy.__version__,
+                threads=int(os.environ.get("OMP_NUM_THREADS", 0)) or None)
+
+
 class Timer:
     def __enter__(self):
         self.t0 = time.perf_counter()

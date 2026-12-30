@@ -39,11 +39,11 @@ cliffordsplit/          package
   gauge.py              gauge fields: magnetic disk, Landau stripe, minimal coupling (real/strain), exact Landau levels
   transfer.py           transfer matrix for arbitrary pseudospin (boundary condition: S_x psi continuous)
   backend.py            array backend: NumPy (CPU) or, optionally, CuPy (GPU), chosen with Grid(..., backend="cupy")
-tests/                  60 tests (algebras, propagators vs expm, second order, A(t) vs RK4, gauge fields,
+tests/                  62 tests (algebras, propagators vs expm, second order, A(t) vs RK4, gauge fields,
                         transfer matrix, the physical claims of the paper, and the NumPy/CuPy backend)
 bench/                  time per split-operator step (CPU baseline in results/bench_cpu.json)
-examples/               00..07: quick start, validation/cost, Zitterbewegung, Klein 1D/2D, convergence, pulse,
-                        gauge fields (Landau levels, valley filter), Klein with the transfer matrix
+examples/               00..07: quick start, validation/cost, Zitterbewegung, Klein 1D/2D, barrier edge at V = E,
+                        convergence, pulse, gauge fields (Landau levels, valley filter), Klein with the transfer matrix
 figures/  results/      example outputs (PNG, JSON); figures/en and results/en: English versions used in the paper
 docs/                   theory notes in Portuguese (Typst -> PDF)
 .github/workflows/      CI: runs the tests on every push
@@ -112,8 +112,8 @@ Every number quoted in the notes comes from the JSON files in `results/`, which 
   and allowed in the α-T₃ model.
 * Klein tunneling: graphene reproduces the exact transfer matrix, and the dice lattice shows super-Klein
   tunneling (T ≈ 1 at every angle). Spin 3/2 has no super-Klein tunneling. The transfer matrix confirms the
-  split-operator in the four models and shows that nearly half of the transmitted wave goes to the slow branch
-  (|m| = 1/2).
+  split-operator in the four models and shows that part of the transmitted wave goes to the slow branch (|m| = 1/2).
+  This share depends on the angle and on the barrier width, and it is 48% at 30° for the barrier studied.
 * Gauge fields: H = v S·(k + A) = v S·k + v S·A(r), so the gauge term is local and uses the same closed form.
   The Landau levels are reproduced (α-T₃, valley K: E_n = ±v√(2eB(n + sin²φ)) plus the flat band), and a
   strain stripe works as a valley filter (K reflected, K′ transmitted), in agreement with the transfer matrix.
@@ -124,8 +124,9 @@ Every number quoted in the notes comes from the JSON files in `results/`, which 
   ring, and `gauge.landau_strip_A` places a compensating stripe at the edge of the box, far from the packet.
 * **Flat band and potential steps**: the local flat band sits at $E=V(\mathbf r)$. If a grid point has $V=E$
   (for example, the "half weight" $V_0/2$ at the edge of a barrier with $E=V_0/2$), it becomes a resonant
-  impurity that traps the packet. Use a staggered grid (`Grid(..., center=dx/2)`), with the interfaces between
-  grid points.
+  impurity. In `examples/03_klein_borda.py` (30° incidence, dx = 0.2), this reduces the transmission of the dice
+  lattice from 1 to about 0.1, while graphene changes by only 0.01. Use a staggered grid
+  (`Grid(..., center=dx/2)`), with the interfaces between grid points.
 * The kinetic step is exact. The splitting error grows with $\Delta t\,\|[T,V]\|$, and sharp steps require a
   moderate $\Delta t\,k_{max}$.
 * For a static H, U(k) is computed only once (cache). The closed form pays off most when H depends on time

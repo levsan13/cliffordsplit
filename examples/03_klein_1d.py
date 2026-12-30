@@ -29,7 +29,7 @@ def barrier(x):
 
     Cuidado com banda plana: a banda plana local fica em E = V(x). Um ponto com
     V(x) = E (p.ex. o truque de 'meio peso' V0/2 = E na borda) vira uma impureza
-    ressonante que aprisiona ~8% do pacote no dice e destrói o super-Klein."""
+    ressonante, que segura parte do pacote no dice e destrói o super-Klein (ver 03_klein_borda.py)."""
     return np.where((x > 0) & (x < D), V0, 0.0)
 angles = np.array([0, 10, 20, 30, 40, 50, 60, 70], dtype=float)
 
@@ -120,7 +120,7 @@ for name, rows in results.items():
     ax.plot([r["angulo"] for r in rows], [r["T"] for r in rows], "o-", color=col, ms=4.5, lw=1.2, label=f"{name}: split-operator")
 ax.plot([r["angulo"] for r in results["grafeno (s=1/2)"]], [r["T_exato_pacote"] for r in results["grafeno (s=1/2)"]],
         "x", color=C["ref"], ms=6, label="grafeno: exato, média sobre o pacote")
-ax.set_xlabel("ângulo de incidência $\\varphi$ (graus)")
+ax.set_xlabel("ângulo de incidência $\\gamma$ (graus)")
 ax.set_ylabel("transmissão $T$")
 ax.set_ylim(0, 1.05)
 ax.set_title(f"Barreira $V_0$={V0:g}, $D$={D:g}, $E=V_0/2$")

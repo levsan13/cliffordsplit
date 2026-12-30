@@ -4,12 +4,16 @@
 Para cada material, monta U(k) = exp(-i dt H(k)) numa grade 2D por:
   (a) a forma fechada adequada (Clifford / Sylvester / Sym^{2s} / biquadrática)
   (b) diagonalização em lote (np.linalg.eigh) — referência
-e mede o erro máximo |U_a - U_b|, o desvio de unitariedade e o tempo.
+e mede o erro máximo |U_a - U_b|, o desvio de unitariedade e o tempo (uma thread, melhor de três).
 """
+import os
+
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_var] = "1"          # tempos medidos com uma thread; precisa vir antes do numpy
+
 import numpy as np
 
-import os
-from _common import plt, savefig, save_json, Timer, C, RES
+from _common import plt, savefig, save_json, Timer, C, maquina
 import cliffordsplit as cs
 from cliffordsplit import materials as mat
 
@@ -59,11 +63,11 @@ for label, fast, ref in cases:
     print(f"{label:30s} N={r['N']}  erro={r['erro_max']:.1e}  unit={r['unitariedade']:.1e}  "
           f"t_fechada={1e3*r['t_forma_fechada']:7.1f} ms  t_eigh={1e3*r['t_eigh']:7.1f} ms  x{r['aceleracao']:.1f}")
 
-save_json(dict(grade=[N, N], dx=0.4, dt=dt, casos=rows), "01_validacao.json")
+save_json(dict(grade=[N, N], dx=0.4, dt=dt, maquina=maquina(), casos=rows), "01_validacao.json")
 
 # tabela markdown
 with open(cs.__file__.replace("cliffordsplit\\__init__.py", "results\\01_validacao.md").replace("cliffordsplit/__init__.py", "results/01_validacao.md"), "w", encoding="utf-8") as f:
-    f.write(f"Grade {N}x{N}, dt = {dt}\n\n| material | N | erro máx. vs eigh | desvio unitário | forma fechada (ms) | eigh (ms) | aceleração |\n|---|---|---|---|---|---|---|\n")
+    f.write(f"Grade {N}x{N}, dt = {dt}, uma thread, {maquina()['cpu']}\n\n| material | N | erro máx. vs eigh | desvio unitário | forma fechada (ms) | eigh (ms) | aceleração |\n|---|---|---|---|---|---|---|\n")
     for r in rows:
         f.write(f"| {r['material']} | {r['N']} | {r['erro_max']:.1e} | {r['unitariedade']:.1e} | {1e3*r['t_forma_fechada']:.0f} | {1e3*r['t_eigh']:.0f} | {r['aceleracao']:.1f}x |\n")
 

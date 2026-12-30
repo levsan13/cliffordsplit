@@ -5,6 +5,12 @@
   ],
   "dx": 0.4,
   "dt": 0.5,
+  "maquina": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "threads": 1
+  },
   "casos": [
     {
       "material": "grafeno (Pauli)",
@@ -12,9 +18,9 @@
       "metodo": "clifford",
       "erro_max": 1.8951764658410042e-15,
       "unitariedade": 8.881784197001252e-16,
-      "t_forma_fechada": 0.025541999988490716,
-      "t_eigh": 0.1771567999967374,
-      "aceleracao": 6.93590165517832
+      "t_forma_fechada": 0.030987899999672663,
+      "t_eigh": 0.2284258999998201,
+      "aceleracao": 7.3714546646346815
     },
     {
       "material": "grafeno via Sym¹ (rotor)",
@@ -22,9 +28,9 @@
       "metodo": "spin-rotation",
       "erro_max": 1.8951764658410042e-15,
       "unitariedade": 8.881784197001252e-16,
-      "t_forma_fechada": 0.052862800017464906,
-      "t_eigh": 0.1768725000147242,
-      "aceleracao": 3.3458783862430437
+      "t_forma_fechada": 0.06432920000042941,
+      "t_eigh": 0.2329460000000836,
+      "aceleracao": 3.6211549342837874
     },
     {
       "material": "alpha-T3, alpha=0.5",
@@ -32,9 +38,9 @@
       "metodo": "isospectral",
       "erro_max": 3.928278151386037e-15,
       "unitariedade": 2.220446049250313e-15,
-      "t_forma_fechada": 0.1152173999871593,
-      "t_eigh": 0.3510305999952834,
-      "aceleracao": 3.046680449605745
+      "t_forma_fechada": 0.1502288999990924,
+      "t_eigh": 0.4513985000003231,
+      "aceleracao": 3.0047381030084774
     },
     {
       "material": "dice / spin-1",
@@ -42,9 +48,9 @@
       "metodo": "isospectral",
       "erro_max": 4.353351386399073e-15,
       "unitariedade": 3.1086244689504383e-15,
-      "t_forma_fechada": 0.11582279999856837,
-      "t_eigh": 0.3581475999963004,
-      "aceleracao": 3.0922029168758423
+      "t_forma_fechada": 0.1580653999999413,
+      "t_eigh": 0.48910439999963273,
+      "aceleracao": 3.094316656268952
     },
     {
       "material": "spin-3/2 (Sylvester)",
@@ -52,9 +58,9 @@
       "metodo": "isospectral",
       "erro_max": 4.25453230982183e-15,
       "unitariedade": 4.3298697960381105e-15,
-      "t_forma_fechada": 0.2920029999804683,
-      "t_eigh": 0.5834925999806728,
-      "aceleracao": 1.9982417989530994
+      "t_forma_fechada": 0.3901236000001518,
+      "t_eigh": 0.7179605000001175,
+      "aceleracao": 1.8403411124060123
     },
     {
       "material": "spin-3/2 (Sym³ do rotor)",
@@ -62,9 +68,9 @@
       "metodo": "spin-rotation",
       "erro_max": 4.031565306842929e-15,
       "unitariedade": 2.6645352591003757e-15,
-      "t_forma_fechada": 0.14710179998655804,
-      "t_eigh": 0.5874667999742087,
-      "aceleracao": 3.993607148436597
+      "t_forma_fechada": 0.17904790000011417,
+      "t_eigh": 0.7902872000004209,
+      "aceleracao": 4.413831159147451
     },
     {
       "material": "spin-2 (Sylvester)",
@@ -72,9 +78,9 @@
       "metodo": "isospectral",
       "erro_max": 7.661851232740285e-15,
       "unitariedade": 1.2323475573339238e-14,
-      "t_forma_fechada": 0.5984183000109624,
-      "t_eigh": 0.8687740000023041,
-      "aceleracao": 1.4517838107330425
+      "t_forma_fechada": 0.8156357999996544,
+      "t_eigh": 1.0920561000002635,
+      "aceleracao": 1.3389016274184216
     },
     {
       "material": "spin-2 (Sym⁴ do rotor)",
@@ -82,9 +88,9 @@
       "metodo": "spin-rotation",
       "erro_max": 7.49207423116854e-15,
       "unitariedade": 3.552713678800501e-15,
-      "t_forma_fechada": 0.22608870000112802,
-      "t_eigh": 0.8861586999846622,
-      "aceleracao": 3.919517870553641
+      "t_forma_fechada": 0.24826080000002548,
+      "t_eigh": 0.9894476999998005,
+      "aceleracao": 3.985517246378401
     },
     {
       "material": "BHZ 4x4 (Clifford)",
@@ -92,9 +98,9 @@
       "metodo": "clifford",
       "erro_max": 2.8052910546959915e-14,
       "unitariedade": 2.3314683517128287e-15,
-      "t_forma_fechada": 0.07956429998739623,
-      "t_eigh": 0.4638095999835059,
-      "aceleracao": 5.8293681972565325
+      "t_forma_fechada": 0.09672130000035395,
+      "t_eigh": 0.5608159999992495,
+      "aceleracao": 5.7982678065451685
     },
     {
       "material": "Luttinger 2D (quadrupolos)",
@@ -102,9 +108,9 @@
       "metodo": "clifford",
       "erro_max": 2.915751951443957e-14,
       "unitariedade": 3.9968028886505635e-15,
-      "t_forma_fechada": 0.08311720000347123,
-      "t_eigh": 0.46406980001484044,
-      "aceleracao": 5.583318494793611
+      "t_forma_fechada": 0.10303010000006907,
+      "t_eigh": 0.5902734999999666,
+      "aceleracao": 5.729136436823519
     },
     {
       "material": "bicamada (biquadrática)",
@@ -112,9 +118,9 @@
       "metodo": "biquadratic",
       "erro_max": 4.9960469787118755e-15,
       "unitariedade": 4.107825191113079e-15,
-      "t_forma_fechada": 0.31215839998913,
-      "t_eigh": 0.5464649999921676,
-      "aceleracao": 1.7506016176761434
+      "t_forma_fechada": 0.35875339999984135,
+      "t_eigh": 0.6018238999995447,
+      "aceleracao": 1.6775420107511478
     }
   ]
 }

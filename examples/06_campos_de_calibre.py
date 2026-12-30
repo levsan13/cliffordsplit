@@ -4,7 +4,7 @@ e v S.A(r) (espaço real, LOCAL), ambos exponenciados com a mesma forma fechada.
 
 (A) Níveis de Landau. Disco de campo uniforme B (com anel compensador, fluxo total nulo).
     Espectro da autocorrelação C(t) = <psi(0)|psi(t)> comparado com os níveis exatos
-    (diagonalização no espaço de Fock). Para alpha-T3: E_n = +-sqrt(2B(n + sin^2 phi)).
+    (diagonalização no espaço de Fock). Para alpha-T3: E_n = +-sqrt(2B(n + sin^2 phi)), tan(phi) = alpha.
 
 (B) Filtro de vale por strain. Faixa de campo pseudo-magnético B_s (sinal oposto em K e K').
     Com k_y conservado, a transmissão só é possível se |k_y + xi Phi| <= E/v do outro lado
@@ -158,7 +158,7 @@ for ax, (mname, mats, col) in zip(axs, models):
     ax.set_title(mname, pad=3)
     ax.set_ylabel("transmissão")
     ax.legend(loc="center")
-axs[-1].set_xlabel("ângulo de incidência $\\varphi$ (graus)")
+axs[-1].set_xlabel("ângulo de incidência $\\gamma$ (graus)")
 savefig(fig, "06b_filtro_vale.png")
 
 # =============================================================== (C) instantâneo 2D (grafeno)

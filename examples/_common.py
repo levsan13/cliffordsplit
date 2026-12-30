@@ -22,28 +22,23 @@ os.makedirs(RES, exist_ok=True)
 
 # traduções PT -> EN aplicadas a todos os textos da figura no modo inglês (frases longas primeiro)
 _EN = [
-    ("analítico (precessão SU(2))", "analytic (SU(2) precession)"),
-    ("ZB de pacote gaussiano", "ZB of a Gaussian packet"),
     ("onda plana (analítico)", "plane wave (analytic)"),
     ("amplitude da ZB", "ZB amplitude"),
-    ("pontos: split-operator; linhas: teoria", "symbols: split-operator; lines: theory"),
     ("ângulo de incidência", "angle of incidence"),
-    ("Densidade", "Density"), ("(faixa clara)", "(light stripe)"), ("incidência", "incidence"),
-    ("V = 0: exato para qualquer", "V = 0: exact for any"), ("(símbolos vazios)", "(open symbols)"),
     ("banda plana (0)", "flat band (0)"), ("banda inferior (−)", "lower band (−)"), ("1ª ordem", "1st order"),
     ("proibida", "forbidden"), ("(só cúbica)", "(cubic only)"), ("população final", "final population"),
     ("Transmissão por barreira retangular", "Transmission through a rectangular barrier"),
     ("matriz de transferência", "transfer matrix"), ("ângulo de incidência", "angle of incidence"),
     ("tracejado", "dashed"), ("banda rápida", "fast branch"), ("banda lenta", "slow branch"),
-    ("probabilidade", "probability"), ("em $E=V_0/2$: canais", "at $E=V_0/2$: channels"),
-    ("largura", "width"), ("exato, média sobre o pacote", "exact, packet average"), ("(onda plana)", "(plane wave)"),
+    ("probabilidade", "probability"),
+    ("largura", "width"), ("exato, média sobre o pacote", "exact, packet average"),
     ("Espectro de", "Spectrum of"), ("num disco de campo uniforme", "in a uniform-field disk"),
     ("linhas pontilhadas: níveis de Landau exatos", "dotted lines: exact Landau levels"),
     ("unidades de", "units of"), ("faixa pseudo-magnética", "pseudo-magnetic stripe"),
     ("faixa de campo pseudo-magnético (strain) filtra o vale", "strain pseudo-magnetic stripe filters the valley"),
     ("alpha-T3, alpha=0.5", r"$\alpha$-T$_3$, $\alpha$=0.5"),
     ("Grafeno", "Graphene"), ("grafeno", "graphene"), ("bicamada", "bilayer"), ("biquadrática", "biquadratic"),
-    ("cúbica", "cubic"), (": ordem", ": order"), ("transmissão", "transmission"), ("Barreira", "Barrier"),
+    ("cúbica", "cubic"), ("ordem medida", "measured order"), ("transmissão", "transmission"), ("Barreira", "Barrier"),
     ("barreira", "barrier"), ("(graus)", "(deg)"), ("vale ", "valley "), (" em ", " at "),
     ("diagonalização", "diagonalization"), ("forma fechada", "closed form"), ("tempo para montar", "time to build"),
     ("numa grade", "on a grid"), ("pacote após", "packet after"),
@@ -78,17 +73,24 @@ plt.rcParams.update({
     "lines.linewidth": 1.6,
 })
 
-# estilo das figuras de uma coluna do paper: desenhadas no tamanho real (3,4 pol), letras de 7 a 8 pt
-COLUNA = {"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-          "legend.fontsize": 7, "savefig.dpi": 600}
+# Figuras do paper: desenhadas no tamanho em que são impressas (REVTeX em duas colunas). Com letras de 8 pt, as
+# maiúsculas e os números saem com 2 mm de altura, o mínimo que a APS pede. Uso: plt.rcParams.update(PAPER).
+COLUNA, PAGINA = 3.4, 6.2       # larguras em polegadas: uma coluna e as duas (0,88 da largura do texto)
+PAPER = {"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8,
+         "legend.fontsize": 8, "legend.frameon": False, "legend.handlelength": 1.6, "legend.columnspacing": 1.2,
+         "lines.linewidth": 1.1, "axes.linewidth": 0.6, "grid.linewidth": 0.5, "xtick.major.width": 0.6,
+         "ytick.major.width": 0.6, "savefig.dpi": 600, "savefig.bbox": "standard",
+         "figure.constrained_layout.use": True, "figure.constrained_layout.h_pad": 0.02,
+         "figure.constrained_layout.w_pad": 0.02}
 
-# paleta categórica (ordem fixa por pseudospin)
+# paleta categórica (ordem fixa por pseudospin). As cores de grafeno, alpha-T3, dice e spin 3/2 se distinguem
+# entre si também em caso de daltonismo.
 C = {
     "s12": "#2a6fdb",   # pseudospin 1/2 (grafeno)
     "s1": "#d9480f",    # pseudospin 1 (dice)
-    "s32": "#2b8a3e",   # pseudospin 3/2
+    "s32": "#228b52",   # pseudospin 3/2
     "s2": "#7048e8",    # pseudospin 2
-    "at3": "#c2255c",   # alpha-T3 intermediário
+    "at3": "#a0148c",   # alpha-T3 intermediário
     "ref": "#212529",   # referência / analítico
     "grey": "#868e96",
 }

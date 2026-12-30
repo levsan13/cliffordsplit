@@ -4,10 +4,12 @@ grafeno (pseudospin 1/2) x dice (pseudospin 1) x spin-3/2.
 """
 import numpy as np
 
-from _common import plt, savefig, save_json, C
+from _common import plt, savefig, save_json, C, PAPER
 import cliffordsplit as cs
 from cliffordsplit import materials as mat
 from cliffordsplit.observables import density, probability_in
+
+plt.rcParams.update(PAPER)
 
 E0, V0, D = 1.0, 2.0, 8.0
 grid = cs.Grid((768, 384), 0.5, center=(0.25, 0.0))   # interfaces entre pontos (ver 03_klein_1d.py)
@@ -43,7 +45,7 @@ for name, kin, col in models:
 
 save_json(rows, "03_klein_2d.json")
 
-fig, axs = plt.subplots(len(models), len(snap), figsize=(9.0, 2.15 * len(models)), sharex=True, sharey=True)
+fig, axs = plt.subplots(len(models), len(snap), figsize=(6.35, 4.65), sharex=True, sharey=True)
 ext = grid.extent
 for r, (name, kin, col) in enumerate(models):
     vmax = frames[name][0].max()
@@ -56,13 +58,11 @@ for r, (name, kin, col) in enumerate(models):
         ax.set_ylim(-96, 96)
         ax.grid(False)
         if r == 0:
-            ax.set_title(f"t = {i * dt:.0f}")
+            ax.set_title(f"$t$ = {i * dt:.0f}")
         if c == 0:
             ax.set_ylabel(f"{name}\n$y$")
         if r == len(models) - 1:
             ax.set_xlabel("$x$")
         if c == len(snap) - 1:
-            ax.text(0.97, 0.05, f"T={rows[r]['T']:.2f}", transform=ax.transAxes, ha="right", color="w", fontsize=8.5)
-fig.suptitle("Densidade $|\\psi|^2$: barreira $0<x<D$ (faixa clara), $E=V_0/2$, incidência 30°", y=1.0, fontsize=10)
-fig.tight_layout()
+            ax.text(0.97, 0.05, f"$T$ = {rows[r]['T']:.2f}", transform=ax.transAxes, ha="right", color="w")
 savefig(fig, "03b_klein_2d.png")

@@ -19,12 +19,16 @@ r"""
 
 (C) spin-3/2 partindo de spinores NÃO coerentes: continua havendo só a frequência k0.
 """
+from fractions import Fraction
+
 import numpy as np
 
-from _common import plt, savefig, save_json, C
+from _common import plt, savefig, save_json, C, COLUNA, PAGINA, PAPER
 import cliffordsplit as cs
 from cliffordsplit import materials as mat
 from cliffordsplit.observables import position, spin_expectation
+
+plt.rcParams.update(PAPER)
 
 # ------------------------------------------------------------------ (A)
 grid = cs.Grid((384, 384), 0.5)
@@ -60,15 +64,14 @@ for label, kin, s, g, col in cases_A:
     print(f"(A) {label:38s} max|y_num - y_an| = {np.max(np.abs(y_num - y_an)):.2e}   "
           f"max|x - x0| = {np.max(np.abs(x_num)):.1e}")
 
-fig, ax = plt.subplots(figsize=(7.0, 3.4))
-for label, r in res_A.items():
-    ax.plot(r["t"], r["y"], color=r["col"], label=label)
-    ax.plot(r["t"][::6], r["y_an"][::6], "o", ms=3.2, mfc="none", color=C["ref"], mew=0.8)
-ax.plot([], [], "o", ms=3.2, mfc="none", color=C["ref"], label="analítico (precessão SU(2))")
+fig, ax = plt.subplots(figsize=(COLUNA, 1.85))
+for r in res_A.values():             # linhas: split-operator; círculos: solução analítica (precessão SU(2))
+    ax.plot(r["t"], r["y"], color=r["col"])
+    ax.plot(r["t"][::10], r["y_an"][::10], "o", ms=3, mfc="none", color=C["ref"], mew=0.6)
+    ax.text(T + 0.9, r["y"][-1], f"$s$ = {Fraction(r['s'])}", color=r["col"], va="center")
+ax.set_xlim(-0.6, T + 0.6)
 ax.set_xlabel("$t$  ($\\hbar/v$ = 1)")
 ax.set_ylabel("$\\langle y \\rangle(t)$")
-ax.set_title(f"ZB de pacote gaussiano ($\\sigma$={sigma:g}, $k_0$={k0:g}), spinor $|m=s\\rangle$")
-ax.legend(frameon=False, ncol=1, loc="lower right")
 savefig(fig, "02a_zb_spin_s.png")
 
 # ------------------------------------------------------------------ (B)
@@ -104,26 +107,26 @@ for a in alphas:
     curves_B[round(a, 2)] = (t, vy, pred1 * np.sin(k0B * t) + pred2 * np.sin(2 * k0B * t))
     print(f"(B) alpha={a:.1f}:  A(k0) = {a1:+.4f} (prev. {pred1:+.4f})   A(2k0) = {a2:+.4f} (prev. {pred2:+.4f})")
 
-fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.3), gridspec_kw=dict(width_ratios=[1.25, 1]))
+fig, axs = plt.subplots(1, 2, figsize=(PAGINA, 2.35), width_ratios=[1.25, 1])
 for a, col in [(0.0, C["s12"]), (0.5, C["at3"]), (1.0, C["s1"])]:
     t, vy, pw = curves_B[a]
     axs[0].plot(t, vy, color=col, label=f"$\\alpha$ = {a:g}")
-    axs[0].plot(t[::4], pw[::4], "o", ms=2.8, mfc="none", color=C["ref"], mew=0.7)
-axs[0].plot([], [], "o", ms=2.8, mfc="none", color=C["ref"], label="onda plana (analítico)")
+    axs[0].plot(t[::4], pw[::4], "o", ms=3, mfc="none", color=C["ref"], mew=0.6)
+axs[0].plot([], [], "o", ms=3, mfc="none", color=C["ref"], mew=0.6, label="onda plana (analítico)")
 axs[0].set_xlabel("$t$")
 axs[0].set_ylabel("$\\langle v_y \\rangle(t)/v$")
-axs[0].legend(frameon=False, fontsize=7.5, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+axs[0].legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 al = np.linspace(0, 1, 200)
 ph = np.arctan(al)
-axs[1].plot(al, np.sin(2 * ph) ** 2, color=C["s1"], label="$|A(k_0)|$: $\\sin^2 2\\varphi$")
-axs[1].plot(al, np.cos(ph) ** 2 * np.cos(2 * ph), color=C["s12"], label="$|A(2k_0)|$: $\\cos^2\\varphi\\,\\cos 2\\varphi$")
-axs[1].plot([r["alpha"] for r in res_B], [-r["A_k"] for r in res_B], "o", color=C["s1"], ms=4)
-axs[1].plot([r["alpha"] for r in res_B], [-r["A_2k"] for r in res_B], "s", color=C["s12"], ms=4)
+for chave, mk, col, teoria, lab in [
+        ("A_k", "o", C["s1"], np.sin(2 * ph) ** 2, "$|A(k_0)|$: $\\sin^2 2\\varphi$"),
+        ("A_2k", "s", C["s12"], np.cos(ph) ** 2 * np.cos(2 * ph), "$|A(2k_0)|$: $\\cos^2\\varphi\\,\\cos 2\\varphi$")]:
+    axs[1].plot(al, teoria, color=col)                                                      # linhas: teoria
+    axs[1].plot([r["alpha"] for r in res_B], [-r[chave] for r in res_B], mk, color=col, ms=3.2)  # pontos: split-operator
+    axs[1].plot([], [], mk + "-", color=col, ms=3.2, label=lab)
 axs[1].set_xlabel("$\\alpha = \\tan\\varphi$")
 axs[1].set_ylabel("amplitude da ZB")
-axs[1].set_title("pontos: split-operator; linhas: teoria")
-axs[1].legend(frameon=False, fontsize=8, loc="center left")
-fig.tight_layout()
+axs[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.0))       # fora dos eixos: as curvas ocupam o painel todo
 savefig(fig, "02b_zb_alpha_t3.png")
 
 # ------------------------------------------------------------------ (C)

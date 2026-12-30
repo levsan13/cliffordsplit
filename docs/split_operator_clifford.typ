@@ -304,9 +304,10 @@ Mais geralmente, $bold(v)$ é um operador vetorial: pelo teorema de Wigner–Eck
 bandas com $Delta m = plus.minus 1$, mesmo para spinores não coerentes. Para grafeno, $g = 2$ ($bold(sigma) = 2 vS$).
 
 #figure(
-  image("../figures/02a_zb_spin_s.png", width: 82%),
-  caption: [$chevron.l y chevron.r (t)$ para pseudospin 1/2, 1, 3/2 e 2 (linhas: split-operator; círculos:
-  @eq:zb). Diferença máxima: #sci(calc.max(..zb.A.values().map(r => r.max_erro))). Partindo de
+  image("../figures/02a_zb_spin_s.png", width: 66%),
+  caption: [$chevron.l y chevron.r (t)$ para pseudospin 1/2, 1, 3/2 e 2, com pacote de largura $sigma = 8$, $k_0 = 2$
+  e spinor $ket(m = s)$ (linhas: split-operator; círculos: @eq:zb). Diferença máxima:
+  #sci(calc.max(..zb.A.values().map(r => r.max_erro))). Partindo de
   $ket(1\/2)$ ou de um spinor aleatório no spin 3/2, as amplitudes em $2k_0$ e $3k_0$ ficam abaixo de
   #sci(calc.max(..zb.C.map(r => calc.max(calc.abs(r.A_2k), calc.abs(r.A_3k))))), contra $tilde 0.5$ em $k_0$.],
 ) <fig:zb>
@@ -321,9 +322,9 @@ A componente em $2 v k_0$ (transição $+ <-> -$, com $Delta m = 2$ na linguagem
 em $alpha = 1$*, onde a álgebra fecha SU(2).
 
 #figure(
-  image("../figures/02b_zb_alpha_t3.png", width: 92%),
+  image("../figures/02b_zb_alpha_t3.png", width: 95%),
   caption: [Esquerda: $chevron.l v_y chevron.r (t)$ no $alpha$-T#sub[3] (linhas: split-operator; pontos:
-  @eq:at3). Direita: amplitudes ajustadas contra $sin^2 2phi$ e $cos^2 phi cos 2 phi$. O desvio
+  @eq:at3). Direita: amplitudes ajustadas (símbolos) contra $sin^2 2phi$ e $cos^2 phi cos 2 phi$ (linhas). O desvio
   ($lt.tilde 1.5%$) vem da largura finita do pacote.],
 ) <fig:at3>
 
@@ -341,7 +342,7 @@ em $alpha = 0.5$, de acordo com a 1ª ordem. Ressonâncias de dois fótons via b
 $Omega = v k_0$, $tilde 10^(-4)$) aparecem nos dois casos. Compare com @mojarro2020.
 
 #figure(
-  image("../figures/05_pulso_alpha_t3.png", width: 92%),
+  image("../figures/05_pulso_alpha_t3.png", width: 95%),
   caption: [População final após o pulso ($A_0 = #td.A0$, $T_p = #td.Tp$) em função de $Omega$. Linhas
   pontilhadas: teoria de perturbação de 1ª ordem com $|bra(0) S_y ket(+)|^2 = sin^2 2phi \/ 2$ e
   $|bra(-) S_y ket(+)|^2 = cos^2 2 phi$.],
@@ -378,8 +379,9 @@ conta.
 ) <fig:klein>
 
 #figure(
-  image("../figures/03b_klein_2d.png", width: 100%),
-  caption: [Pacotes 2D incidindo a 30° sobre a barreira (faixa clara). Transmissão:
+  image("../figures/03b_klein_2d.png", width: 97%),
+  caption: [Densidade $|psi|^2$ de pacotes 2D com $E = V_0\/2$, incidindo a 30° sobre a barreira (faixa clara).
+  A escala de cor satura em 60% do máximo inicial para $t > 0$. Transmissão:
   #k2.map(r => r.material + " " + fx(r.T, d: 2)).join(", "). No spin 3/2 a onda transmitida se divide
   num pacote rápido (banda $m = 3\/2$, velocidade $v$) e num lento (banda $m = 1\/2$, velocidade $v\/3$):
   é a "multirrefringência" de @lan2011 vista diretamente na dinâmica. Grade mais grossa ($d x = 0.5$) e
@@ -430,8 +432,9 @@ banda lenta é a componente lenta vista na @fig:klein2d. Os mapas $T(phi, E)$ da
 linha $E = V_0 \/ 2$ é especial só para o pseudospin 1.
 
 #figure(
-  image("../figures/07a_klein_tm_vs_split.png", width: 70%),
-  caption: [Linhas: matriz de transferência (onda plana). Círculos: split-operator da @fig:klein.],
+  image("../figures/07a_klein_tm_vs_split.png", width: 66%),
+  caption: [Transmissão em $E = V_0\/2$ ($V_0 = #kl.V0$, $D = #kl.D$). Linhas: matriz de transferência (onda plana).
+  Círculos: split-operator da @fig:klein.],
 ) <fig:tm>
 
 #figure(
@@ -441,8 +444,9 @@ linha $E = V_0 \/ 2$ é especial só para o pseudospin 1.
 ) <fig:mapas>
 
 #figure(
-  image("../figures/07c_spin32_canais.png", width: 92%),
-  caption: [Esquerda: spin 3/2 em $E = V_0\/2$, transmissão e reflexão por canal. Direita: $T$ em função da
+  image("../figures/07c_spin32_canais.png", width: 95%),
+  caption: [Esquerda: spin 3/2 em $E = V_0\/2$, transmissão e reflexão por canal (banda rápida: $|m| = 3\/2$;
+  banda lenta: $|m| = 1\/2$). Direita: $T$ em função da
   largura da barreira, a 30°.],
 ) <fig:canais>
 

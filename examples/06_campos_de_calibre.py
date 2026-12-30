@@ -14,14 +14,14 @@ e v S.A(r) (espaço real, LOCAL), ambos exponenciados com a mesma forma fechada.
 """
 import numpy as np
 
-from _common import plt, savefig, save_json, C, COLUNA
+from _common import plt, savefig, save_json, C, COLUNA, PAPER
 import cliffordsplit as cs
 from cliffordsplit import materials as mat
 from cliffordsplit.gauge import magnetic_disk_A, landau_strip_A, minimal_coupling, landau_levels
 from cliffordsplit.observables import density, probability_in
 from cliffordsplit.transfer import transmission, Region
 
-plt.rcParams.update(COLUNA)         # todas as figuras deste script têm uma coluna de largura
+plt.rcParams.update(PAPER)
 
 # =============================================================== (A) níveis de Landau
 B0 = 0.1
@@ -69,7 +69,7 @@ for name, kin, mats, col in casesA:
     print(f"(A) {name:28s} níveis exatos |E|<1.05: {len(exact):3d}  picos: {len(dev):3d}  "
           f"max distância pico-nível = {max(dev):.1e}", flush=True)
 
-fig, axs = plt.subplots(len(casesA), 1, figsize=(3.4, 2.75), sharex=True)
+fig, axs = plt.subplots(len(casesA), 1, figsize=(COLUNA, 2.8), sharex=True)
 for ax, (name, (S, exact, col)) in zip(axs, specs.items()):
     for e in exact:
         ax.axvline(e, color=C["grey"], lw=0.5, ls=":")
@@ -77,11 +77,11 @@ for ax, (name, (S, exact, col)) in zip(axs, specs.items()):
     ax.set_yticks([])
     ax.set_xlim(-1.1, 1.1)
     ax.set_ylim(0, 1.08)
-    ax.text(0.01, 0.95, name, transform=ax.transAxes, fontsize=7, va="top",
+    ax.text(0.01, 0.95, name, transform=ax.transAxes, va="top",
             bbox=dict(fc="white", ec="none", pad=0.8))
     ax.grid(False)
+axs[-1].set_xticks(np.arange(-1, 1.1, 0.5))
 axs[-1].set_xlabel("$E$ (unidades de $\\hbar v/\\ell$)")
-fig.tight_layout(pad=0.3, h_pad=0.4)
 savefig(fig, "06a_niveis_landau.png")
 
 # =============================================================== (B) filtro de vale (1D, k_y conservado)
@@ -140,10 +140,10 @@ for mname, mats, col in models:
             print(f"(B) {mname:8s} vale {vl} phi={ang:+4.0f}  T_split={T:.4f}  T_TM(pacote)={Ttm:.4f}", flush=True)
         resB[f"{mname} {'K' if valley > 0 else 'Kp'}"] = rows
 
-fig, axs = plt.subplots(2, 1, figsize=(3.4, 3.1), sharex=True)
+fig, axs = plt.subplots(2, 1, figsize=(COLUNA, 3.1), sharex=True)
 phis = np.linspace(-80, 80, 321)
 for ax, (mname, mats, col) in zip(axs, models):
-    for valley, ls, mk, lab in [(+1, "-", "o", "K"), (-1, "--", "s", "K'")]:
+    for valley, ls, mk, lab in [(+1, "-", "o", "$K$"), (-1, "--", "s", "$K'$")]:
         cor = col if valley > 0 else C["ref"]
         Tc = [tm_strip(mats, valley, E0 * np.sin(np.deg2rad(p)), nslices=100) for p in phis]
         rows = resB[f"{mname} {'K' if valley > 0 else 'Kp'}"]
@@ -157,9 +157,8 @@ for ax, (mname, mats, col) in zip(axs, models):
     ax.set_xlim(-80, 80)
     ax.set_title(mname, pad=3)
     ax.set_ylabel("transmissão")
-    ax.legend(frameon=False, loc="center")
+    ax.legend(loc="center")
 axs[-1].set_xlabel("ângulo de incidência $\\varphi$ (graus)")
-fig.tight_layout(pad=0.3)
 savefig(fig, "06b_filtro_vale.png")
 
 # =============================================================== (C) instantâneo 2D (grafeno)
@@ -181,16 +180,15 @@ for valley in (+1, -1):
     resC["K" if valley > 0 else "Kp"] = probability_in(grid2, psi, X2 > x2)
     print(f"(C) vale {'K ' if valley > 0 else 'Kp'}: T = {resC['K' if valley > 0 else 'Kp']:.3f}", flush=True)
 
-fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.95), sharey=True)
-for ax, valley, lab in [(axs[0], +1, "K"), (axs[1], -1, "K'")]:
+fig, axs = plt.subplots(1, 2, figsize=(COLUNA, 1.95), sharey=True)
+for ax, valley, lab in [(axs[0], +1, "$K$"), (axs[1], -1, "$K'$")]:
     ax.imshow(frames[valley].T, origin="lower", extent=grid2.extent, cmap="magma", aspect="equal")
     ax.axvspan(x1, x2, color="white", alpha=0.18, lw=0)
     ax.set_xlim(-130, 130); ax.set_ylim(-128, 128); ax.grid(False)
     ax.set_xticks([-100, 0, 100]); ax.set_yticks([-100, 0, 100])
-    ax.set_title(f"vale {lab}: T = {resC['K' if valley > 0 else 'Kp']:.2f}", pad=3)
+    ax.set_title(f"vale {lab}: $T$ = {resC['K' if valley > 0 else 'Kp']:.2f}", pad=3)
     ax.set_xlabel("$x$", labelpad=1)
 axs[0].set_ylabel("$y$", labelpad=0)
-fig.tight_layout(pad=0.3)
 savefig(fig, "06c_filtro_vale_2d.png")
 
 save_json(dict(A=dict(B=B0, casos=resA), B=dict(Bs=Bs, W=x2 - x1, Phi=Phi, E=E0, resultados=resB), C=resC),

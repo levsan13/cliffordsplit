@@ -114,7 +114,7 @@ phis = np.linspace(0, 80, 321)
 T_graf = [transfer_graphene(E0, E0 * np.sin(np.deg2rad(p)), V0, D) for p in phis]
 
 fig, ax = plt.subplots(figsize=(6.4, 3.6))
-ax.plot(phis, T_graf, color=C["s12"], lw=1.0, alpha=0.6, label="grafeno: matriz de transferência (onda plana)")
+ax.plot(phis, T_graf, color=C["s12"], lw=1.0, alpha=0.6, label="grafeno: matriz de transferência")
 for name, rows in results.items():
     col = models[name][2]
     ax.plot([r["angulo"] for r in rows], [r["T"] for r in rows], "o-", color=col, ms=4.5, lw=1.2, label=f"{name}: split-operator")

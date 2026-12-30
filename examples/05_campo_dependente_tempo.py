@@ -15,9 +15,11 @@ Para 0 < alpha < 1 a álgebra é apenas cúbica e + -> - aparece com
 """
 import numpy as np
 
-from _common import plt, savefig, save_json, Timer, C
+from _common import plt, savefig, save_json, Timer, C, PAGINA, PAPER
 import cliffordsplit as cs
 from cliffordsplit.observables import band_populations
+
+plt.rcParams.update(PAPER)
 
 A0, Tp, dt = 0.01, 80.0, 0.02
 k0 = 1.0
@@ -65,20 +67,19 @@ for a in alphas:
     print(f"alpha={a}: P_plana(Om=k0)={pops[i1,1]:.3e} (1a ordem {pred_0[i1]:.3e});  "
           f"P_-(Om=2k0)={pops[i2,0]:.3e} (1a ordem {pred_m[i2]:.3e})")
 
-fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.2), sharey=True)
+fig, axs = plt.subplots(1, 2, figsize=(PAGINA, 2.26), sharey=True)
 for ax, a in zip(axs, alphas):
     r = res[a]
     ax.semilogy(Omegas, r["P_plana"] + 1e-14, color=C["s1"], label="banda plana (0)")
     ax.semilogy(Omegas, r["P_menos"] + 1e-14, color=C["s12"], label="banda inferior (−)")
-    ax.semilogy(Omegas, r["pred_plana"] + 1e-14, ":", color=C["ref"], lw=1.1, label="1ª ordem")
+    ax.semilogy(Omegas, r["pred_plana"] + 1e-14, ":", color=C["ref"], lw=0.8, label="1ª ordem")
     if a < 1:
-        ax.semilogy(Omegas, r["pred_menos"] + 1e-14, ":", color=C["ref"], lw=1.1)
+        ax.semilogy(Omegas, r["pred_menos"] + 1e-14, ":", color=C["ref"], lw=0.8)
     ax.set_xlabel("$\\Omega / v k_0$")
     ax.set_title(f"$\\alpha$ = {a:g}" + ("  (SU(2): $+\\to-$ proibida)" if a == 1 else "  (só cúbica)"))
     ax.set_ylim(1e-9, 6e-2)
 axs[0].set_ylabel("população final")
-axs[1].legend(frameon=False, fontsize=8, loc="upper right")
-fig.tight_layout()
+axs[1].legend(loc="upper right")
 savefig(fig, "05_pulso_alpha_t3.png")
 
 # ---- o mesmo problema numa grade 2D, com o SplitOperator (U(k,t) recalculado a cada passo)

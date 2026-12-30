@@ -16,9 +16,11 @@ import os
 
 import numpy as np
 
-from _common import plt, savefig, save_json, C, COLUNA, RES_PT
+from _common import plt, savefig, save_json, C, COLUNA, PAGINA, PAPER, RES_PT
 import cliffordsplit as cs
 from cliffordsplit.transfer import transmission, Region
+
+plt.rcParams.update(PAPER)
 
 E0, V0, D = 1.0, 2.0, 8.0
 models = {
@@ -27,6 +29,13 @@ models = {
     "dice (s=1)": (cs.alpha_t3_matrices(1.0), 1.0, C["s1"]),
     "spin-3/2 (RSW)": (cs.spin_matrices(1.5)[:2], 2.0 / 3.0, C["s32"]),
 }
+
+
+def rotulo(name):
+    """Nome do modelo como aparece na figura (os nomes de `models` são as chaves dos JSON)."""
+    for de, para in [("alpha-T3, alpha=0.5", "$\\alpha$-T$_3$, $\\alpha$=0.5"), ("(s=", "($s$="), (" (RSW)", "")]:
+        name = name.replace(de, para)
+    return name
 
 
 def T_barrier(mats, v, E, ky, V0=V0, D=D, detail=False):
@@ -42,10 +51,10 @@ with open(os.path.join(RES_PT, "03_klein_1d.json"), encoding="utf-8") as f:
 sigma = so["sigma"]
 resA = {}
 phis = np.linspace(0, 80, 401)
-fig, ax = plt.subplots(figsize=(6.4, 3.7))
+fig, ax = plt.subplots(figsize=(COLUNA, 2.2))
 for name, (mats, v, col) in models.items():
     Tpw = [T_barrier(mats, v, E0, E0 * np.sin(np.deg2rad(p)))[0] for p in phis]
-    ax.plot(phis, Tpw, color=col, lw=1.2, alpha=0.8, label=f"{name}: matriz de transferência")
+    ax.plot(phis, Tpw, color=col, label=rotulo(name))                                             # matriz de transferência
     rows = so["resultados"][name]
     dev = []
     for r in rows:
@@ -57,14 +66,13 @@ for name, (mats, v, col) in models.items():
         r["T_tm_pacote"] = float(np.sum(wk * Tk) / wk.sum())
         dev.append(abs(r["T"] - r["T_tm_pacote"]))
     resA[name] = dict(desvio_max=float(max(dev)), linhas=rows)
-    ax.plot([r["angulo"] for r in rows], [r["T"] for r in rows], "o", ms=4.5, mfc="none", color=col)
+    ax.plot([r["angulo"] for r in rows], [r["T"] for r in rows], "o", ms=3.5, mfc="none", mew=0.8, color=col)   # 03_klein_1d
     print(f"(A) {name:22s} max |T_split - T_TM(pacote)| = {max(dev):.1e}")
-ax.plot([], [], "o", mfc="none", color=C["ref"], label="split-operator (03)")
+ax.plot([], [], "o", ms=3.5, mfc="none", mew=0.8, color=C["ref"], label="split-operator")
 ax.set_xlabel("ângulo de incidência $\\varphi$ (graus)")
 ax.set_ylabel("$T$")
 ax.set_ylim(0, 1.05)
-ax.set_title(f"$E=V_0/2$, $V_0$={V0:g}, $D$={D:g}: matriz de transferência × split-operator")
-ax.legend(frameon=False, fontsize=7, loc="lower left")
+ax.legend(loc="lower left", labelspacing=0.3)
 savefig(fig, "07a_klein_tm_vs_split.png")
 
 # ------------------------------------------------------------------ (B)
@@ -80,22 +88,21 @@ for name, (mats, v, col) in models.items():
             Tm[i, j] = T_barrier(mats, v, e, e * np.sin(np.deg2rad(a)))[0]
     maps[name] = Tm
 
-with plt.rc_context(COLUNA):            # figura de uma coluna
-    fig, axs = plt.subplots(2, 2, figsize=(3.4, 2.6), sharex=True, sharey=True, layout="constrained")
-    for ax, (name, Tm) in zip(axs.ravel(), maps.items()):
-        im = ax.imshow(Tm, origin="lower", aspect="auto", extent=(0, 85, e_g[0], e_g[-1]), vmin=0, vmax=1,
-                       cmap="viridis", interpolation="nearest")
-        ax.axhline(0.5, color="w", lw=0.6, ls="--")
-        ax.set_title(name, fontsize=7.5, pad=3)
-        ax.set_xticks([0, 30, 60])
-        ax.set_yticks([0.5, 1.0, 1.5])
-        ax.grid(False)
-    for ax in axs[1]:
-        ax.set_xlabel("$\\varphi$ (graus)")
-    for ax in axs[:, 0]:
-        ax.set_ylabel("$E/V_0$")
-    fig.colorbar(im, ax=axs, shrink=0.9, aspect=25, label="$T$")
-    savefig(fig, "07b_mapas_transmissao.png")
+fig, axs = plt.subplots(2, 2, figsize=(COLUNA, 2.63), sharex=True, sharey=True)
+for ax, (name, Tm) in zip(axs.ravel(), maps.items()):
+    im = ax.imshow(Tm, origin="lower", aspect="auto", extent=(0, 85, e_g[0], e_g[-1]), vmin=0, vmax=1,
+                   cmap="viridis", interpolation="nearest")
+    ax.axhline(0.5, color="w", lw=0.6, ls="--")
+    ax.set_title(rotulo(name), pad=3)
+    ax.set_xticks([0, 30, 60])
+    ax.set_yticks([0.5, 1.0, 1.5])
+    ax.grid(False)
+for ax in axs[1]:
+    ax.set_xlabel("$\\varphi$ (graus)")
+for ax in axs[:, 0]:
+    ax.set_ylabel("$E/V_0$")
+fig.colorbar(im, ax=axs, shrink=0.9, aspect=25, label="$T$")
+savefig(fig, "07b_mapas_transmissao.png")
 
 # ------------------------------------------------------------------ (C)
 mats32, v32, _ = models["spin-3/2 (RSW)"]
@@ -117,24 +124,22 @@ for name, (mats, v, col) in models.items():
     ky = E0 * np.sin(np.deg2rad(30))
     resD[name] = np.array([T_barrier(mats, v, E0, ky, D=d)[0] for d in Ds])
 
-fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.2))
+fig, axs = plt.subplots(1, 2, figsize=(PAGINA, 2.26))
 ax = axs[0]
-ax.plot(angC, chan["T_rapido"], color=C["s32"], label="$T$ banda rápida ($|m|=3/2$)")
-ax.plot(angC, chan["T_lento"], "--", color=C["s32"], label="$T$ banda lenta ($|m|=1/2$)")
+ax.plot(angC, chan["T_rapido"], color=C["s32"], label="$T$ banda rápida")
+ax.plot(angC, chan["T_lento"], "--", color=C["s32"], label="$T$ banda lenta")
 ax.plot(angC, chan["R_rapido"], color=C["grey"], label="$R$ banda rápida")
 ax.plot(angC, chan["R_lento"], "--", color=C["grey"], label="$R$ banda lenta")
 ax.set_xlabel("$\\varphi$ (graus)")
 ax.set_ylabel("probabilidade")
-ax.set_title("spin-3/2 em $E=V_0/2$: canais", fontsize=9)
-ax.legend(frameon=False, fontsize=7)
+ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 ax = axs[1]
 for name, (mats, v, col) in models.items():
-    ax.plot(Ds, resD[name], color=col, label=name)
+    ax.plot(Ds, resD[name], color=col, label=rotulo(name))
 ax.set_xlabel("largura $D$")
 ax.set_ylabel("$T$ ($\\varphi$ = 30°, $E=V_0/2$)")
 ax.set_ylim(0, 1.05)
-ax.legend(frameon=False, fontsize=7, loc="lower left")
-fig.tight_layout()
+ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 savefig(fig, "07c_spin32_canais.png")
 
 i30 = np.argmin(abs(angC - 30))
